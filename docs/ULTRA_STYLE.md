@@ -54,4 +54,6 @@ Battery and range come from the battery reading DiPlay already sends to the iPho
 
 `UltraGaugeTest` covers the geometry, damping, sweep and colours. `UltraClusterTest` covers the settings choice, map/player/Ultra switching, legacy half-width bounds, reader start/stop and stale values, the sweep, hiding the separate speedometer and music card, and renders every style (PNG captures in `common/build/ultra-captures`).
 
+With the change, the repository's CI command builds all three debug APKs and passes lint. The new tests and the existing cluster, settings, translation and host-activity suites pass. The remaining unit-test failures in a sandbox without IPv6 and audio devices (network listener, call audio and microphone tests, one Home map-panel test) fail the same way on the unchanged upstream commit.
+
 These are desktop checks. The gauges still need to be checked in a parked car on each cluster route (DiLink 3 presentation, DiLink 4 and platform-21 ADB windows, DiLink 5/5.1): placement against the native readouts, readability in daylight, and that native warnings stay visible.
