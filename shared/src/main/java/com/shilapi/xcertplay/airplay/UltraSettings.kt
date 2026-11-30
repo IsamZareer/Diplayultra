@@ -54,12 +54,19 @@ object UltraSettings {
     /** The centre-screen side panel uses the Ultra layout (only when the side panel itself is on). */
     fun sidePanel(context: Context): Boolean = prefs(context).getBoolean(SIDE_PANEL, false)
 
-    /** Saves the cluster view: 0 map, 1 player, 2 Ultra. The player and Ultra exclude each other. */
+    /**
+     * Saves the cluster view: 0 map, 1 player, 2 Ultra. The player and Ultra exclude each other.
+     * Only keys whose value changes are written, so observers (the CarPlay host reattaches the cluster
+     * surface on each player change) hear about each real change once.
+     */
     fun saveView(context: Context, view: Int) {
-        prefs(context).edit()
-            .putBoolean(PLAYER_MODE, view == VIEW_PLAYER)
-            .putBoolean(MODE, view == VIEW_ULTRA)
-            .apply()
+        val preferences = prefs(context)
+        val edit = preferences.edit()
+        val player = view == VIEW_PLAYER
+        val ultra = view == VIEW_ULTRA
+        if (preferences.getBoolean(PLAYER_MODE, false) != player) edit.putBoolean(PLAYER_MODE, player)
+        if (preferences.getBoolean(MODE, false) != ultra) edit.putBoolean(MODE, ultra)
+        edit.apply()
     }
 
     fun view(context: Context): Int = when {

@@ -15,10 +15,17 @@ object ClusterPlayerSettings {
     fun speed(context: Context) = prefs(context).getBoolean(SPEED, false)
     fun vehicle(context: Context) = prefs(context).getBoolean(VEHICLE, false)
     fun fitVisible(context: Context) = prefs(context).getBoolean(FIT_VISIBLE, true)
-    /** Selecting the player clears the Ultra view ([UltraSettings]): they are two choices of one setting. */
+    /**
+     * Selecting the player clears the Ultra view ([UltraSettings]): they are two choices of one setting.
+     * The Ultra key is written only when it changes, so listeners hear about one change, not two.
+     */
     fun save(context: Context, selected: Boolean) {
-        prefs(context).edit().putBoolean(MODE, selected).apply { if (selected) putBoolean("cluster_player_ultra", false) }.apply()
+        val preferences = prefs(context)
+        val edit = preferences.edit().putBoolean(MODE, selected)
+        if (selected && preferences.getBoolean(ULTRA, false)) edit.putBoolean(ULTRA, false)
+        edit.apply()
     }
+    private const val ULTRA = "cluster_player_ultra"
     fun saveSpeed(context: Context, show: Boolean) { prefs(context).edit().putBoolean(SPEED, show).apply() }
     fun saveVehicle(context: Context, show: Boolean) { prefs(context).edit().putBoolean(VEHICLE, show).apply() }
     fun saveFitVisible(context: Context, fit: Boolean) { prefs(context).edit().putBoolean(FIT_VISIBLE, fit).apply() }
