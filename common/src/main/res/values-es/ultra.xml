@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_cluster_ultra">Ultra (experimental)</string>
+    <string name="settings_cluster_ultra_description">Ultra mantiene el mapa de CarPlay en vivo y sus indicaciones paso a paso, y DiPlay dibuja sus propios indicadores de velocidad y batería a los lados. Elige el estilo y el color en Avanzado → Indicadores estilo Ultra.</string>
+    <string name="settings_ultra_title">Indicadores estilo Ultra (experimental)</string>
+    <string name="settings_ultra_description">La versión propia de DiPlay de un panel estilo Ultra: indicadores animados alrededor del mapa de CarPlay en el panel de instrumentos y un panel a juego junto a CarPlay. No es CarPlay Ultra de Apple. Los valores se leen mediante ADB, muestran — cuando no están disponibles y nunca sustituyen a los testigos de advertencia del coche.</string>
+    <string name="settings_ultra_side_panel">Panel lateral estilo Ultra</string>
+    <string name="settings_ultra_side_panel_description">El panel lateral junto a CarPlay muestra un reloj, un indicador de batería con autonomía, los neumáticos y la canción actual con el estilo de abajo. Activa primero el panel lateral en Pantalla.</string>
+    <string name="settings_ultra_style">Estilo de indicadores</string>
+    <string name="settings_ultra_style_classic">Clásico</string>
+    <string name="settings_ultra_style_sport">Deportivo</string>
+    <string name="settings_ultra_style_minimal">Mínimo</string>
+    <string name="settings_ultra_accent">Color de acento</string>
+    <string name="settings_ultra_accent_album">Carátula del álbum</string>
+    <string name="settings_ultra_accent_blue">Azul</string>
+    <string name="settings_ultra_accent_teal">Verde azulado</string>
+    <string name="settings_ultra_accent_amber">Ámbar</string>
+    <string name="settings_ultra_accent_red">Rojo</string>
+    <string name="settings_ultra_accent_violet">Violeta</string>
+    <string name="settings_ultra_accent_white">Blanco</string>
+    <string name="settings_ultra_vehicle">Mostrar marcha, batería y autonomía</string>
+    <string name="settings_ultra_vehicle_description">Se leen mediante ADB. Si se desactiva, el indicador derecho pasa a ser un reloj.</string>
+    <string name="settings_ultra_fit_visible">Ajustar los indicadores entre las franjas nativas</string>
+    <string name="settings_ultra_fit_visible_description">Para paneles con franjas de información del vehículo arriba y abajo. Compartido con el reproductor. Se aplica al instante.</string>
+    <string name="settings_ultra_where">Para ver los indicadores en el panel de instrumentos, activa el mapa del panel y elige Vista · Ultra.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_cluster_ultra">Ultra (experimental)</string>
+    <string name="settings_cluster_ultra_description">Ultra keeps the live CarPlay map and its turn-by-turn guidance, and DiPlay draws its own speed and battery gauges at the sides. Choose the gauge style and colour in Advanced → Ultra-style gauges.</string>
+    <string name="settings_ultra_title">Ultra-style gauges (experimental)</string>
+    <string name="settings_ultra_description">DiPlay\'s own take on an Ultra-style dashboard: animated gauges around the CarPlay map on the cluster, and a matching panel next to CarPlay. This is not Apple\'s CarPlay Ultra. Values are read through ADB, show — when unavailable, and never replace the car\'s warning lights.</string>
+    <string name="settings_ultra_side_panel">Ultra-style side panel</string>
+    <string name="settings_ultra_side_panel_description">The side panel next to CarPlay shows a clock, a battery gauge with range, the tyres and the current song in the style below. Turn on the side panel in Display first.</string>
+    <string name="settings_ultra_style">Gauge style</string>
+    <string name="settings_ultra_style_classic">Classic</string>
+    <string name="settings_ultra_style_sport">Sport</string>
+    <string name="settings_ultra_style_minimal">Minimal</string>
+    <string name="settings_ultra_accent">Accent colour</string>
+    <string name="settings_ultra_accent_album">Album artwork</string>
+    <string name="settings_ultra_accent_blue">Blue</string>
+    <string name="settings_ultra_accent_teal">Teal</string>
+    <string name="settings_ultra_accent_amber">Amber</string>
+    <string name="settings_ultra_accent_red">Red</string>
+    <string name="settings_ultra_accent_violet">Violet</string>
+    <string name="settings_ultra_accent_white">White</string>
+    <string name="settings_ultra_vehicle">Show gear, battery and range</string>
+    <string name="settings_ultra_vehicle_description">Read through ADB. With this off, the right-hand gauge becomes a clock.</string>
+    <string name="settings_ultra_fit_visible">Fit gauges between native strips</string>
+    <string name="settings_ultra_fit_visible_description">For clusters with vehicle strips at the top and bottom. Shared with the player. Applies immediately.</string>
+    <string name="settings_ultra_where">To show the gauges on the instrument cluster, turn on the dashboard map and choose View · Ultra.</string>
+</resources>

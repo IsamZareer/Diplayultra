@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_cluster_ultra">Ultra (thử nghiệm)</string>
+    <string name="settings_cluster_ultra_description">Ultra giữ nguyên bản đồ CarPlay trực tiếp và chỉ đường từng chặng, còn DiPlay tự vẽ đồng hồ tốc độ và pin ở hai bên. Chọn kiểu đồng hồ và màu trong Nâng cao → Đồng hồ kiểu Ultra.</string>
+    <string name="settings_ultra_title">Đồng hồ kiểu Ultra (thử nghiệm)</string>
+    <string name="settings_ultra_description">Phiên bản riêng của DiPlay cho cụm đồng hồ kiểu Ultra: đồng hồ chuyển động quanh bản đồ CarPlay trên cụm đồng hồ và một bảng đồng bộ bên cạnh CarPlay. Đây không phải CarPlay Ultra của Apple. Giá trị được đọc qua ADB, hiển thị — khi không có và không bao giờ thay thế đèn cảnh báo của xe.</string>
+    <string name="settings_ultra_side_panel">Bảng bên kiểu Ultra</string>
+    <string name="settings_ultra_side_panel_description">Bảng bên cạnh CarPlay hiển thị đồng hồ, đồng hồ pin kèm quãng đường còn lại, lốp xe và bài hát đang phát theo kiểu bên dưới. Hãy bật bảng bên trong Hiển thị trước.</string>
+    <string name="settings_ultra_style">Kiểu đồng hồ</string>
+    <string name="settings_ultra_style_classic">Cổ điển</string>
+    <string name="settings_ultra_style_sport">Thể thao</string>
+    <string name="settings_ultra_style_minimal">Tối giản</string>
+    <string name="settings_ultra_accent">Màu nhấn</string>
+    <string name="settings_ultra_accent_album">Ảnh bìa album</string>
+    <string name="settings_ultra_accent_blue">Xanh dương</string>
+    <string name="settings_ultra_accent_teal">Xanh mòng két</string>
+    <string name="settings_ultra_accent_amber">Hổ phách</string>
+    <string name="settings_ultra_accent_red">Đỏ</string>
+    <string name="settings_ultra_accent_violet">Tím</string>
+    <string name="settings_ultra_accent_white">Trắng</string>
+    <string name="settings_ultra_vehicle">Hiển thị số, pin và quãng đường</string>
+    <string name="settings_ultra_vehicle_description">Đọc qua ADB. Khi tắt, đồng hồ bên phải trở thành đồng hồ giờ.</string>
+    <string name="settings_ultra_fit_visible">Đặt đồng hồ vừa giữa các dải gốc</string>
+    <string name="settings_ultra_fit_visible_description">Dành cho cụm đồng hồ có dải thông tin xe ở trên và dưới. Dùng chung với trình phát. Áp dụng ngay.</string>
+    <string name="settings_ultra_where">Để hiện đồng hồ trên cụm đồng hồ, hãy bật bản đồ trên cụm đồng hồ và chọn Chế độ xem · Ultra.</string>
+</resources>

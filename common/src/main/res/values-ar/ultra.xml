@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_cluster_ultra">Ultra (تجريبي)</string>
+    <string name="settings_cluster_ultra_description">يحتفظ Ultra بخريطة CarPlay المباشرة وإرشادات الانعطاف، ويرسم DiPlay عدادات السرعة والبطارية الخاصة به على الجانبين. اختر نمط العدادات ولونها من متقدم ← عدادات بنمط Ultra.</string>
+    <string name="settings_ultra_title">عدادات بنمط Ultra (تجريبي)</string>
+    <string name="settings_ultra_description">رؤية DiPlay الخاصة للوحة عدادات بنمط Ultra: عدادات متحركة حول خريطة CarPlay على لوحة العدادات، ولوحة مطابقة بجوار CarPlay. هذا ليس CarPlay Ultra من Apple. تُقرأ القيم عبر ADB، وتظهر — عند عدم توفرها، ولا تحل أبدًا محل مصابيح التحذير في السيارة.</string>
+    <string name="settings_ultra_side_panel">لوحة جانبية بنمط Ultra</string>
+    <string name="settings_ultra_side_panel_description">تعرض اللوحة الجانبية بجوار CarPlay ساعة وعداد بطارية مع المدى والإطارات والأغنية الحالية بالنمط أدناه. شغّل اللوحة الجانبية من الشاشة أولًا.</string>
+    <string name="settings_ultra_style">نمط العدادات</string>
+    <string name="settings_ultra_style_classic">كلاسيكي</string>
+    <string name="settings_ultra_style_sport">رياضي</string>
+    <string name="settings_ultra_style_minimal">بسيط</string>
+    <string name="settings_ultra_accent">لون التمييز</string>
+    <string name="settings_ultra_accent_album">غلاف الألبوم</string>
+    <string name="settings_ultra_accent_blue">أزرق</string>
+    <string name="settings_ultra_accent_teal">أزرق مخضر</string>
+    <string name="settings_ultra_accent_amber">كهرماني</string>
+    <string name="settings_ultra_accent_red">أحمر</string>
+    <string name="settings_ultra_accent_violet">بنفسجي</string>
+    <string name="settings_ultra_accent_white">أبيض</string>
+    <string name="settings_ultra_vehicle">عرض ناقل الحركة والبطارية والمدى</string>
+    <string name="settings_ultra_vehicle_description">تُقرأ عبر ADB. عند إيقافه يصبح العداد الأيمن ساعة.</string>
+    <string name="settings_ultra_fit_visible">ملاءمة العدادات بين الشريطين الأصليين</string>
+    <string name="settings_ultra_fit_visible_description">للوحات العدادات ذات شريطي معلومات السيارة في الأعلى والأسفل. مشترك مع المشغل. يطبق فورًا.</string>
+    <string name="settings_ultra_where">لعرض العدادات على لوحة العدادات، شغّل خريطة لوحة العدادات واختر العرض · Ultra.</string>
+</resources>

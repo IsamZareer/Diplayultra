@@ -159,8 +159,10 @@ internal class ClusterSpeedometerView(
             AirPlayPersistence.loadClusterSpeedometerY(context), AirPlayPersistence.loadClusterSpeedometerSize(context))
         setOpacity(AirPlayPersistence.loadClusterSpeedometerOpacity(context))
         useAlbumColor = AirPlayPersistence.loadClusterSpeedometerAlbumColor(context)
+        // The player and the Ultra gauges show their own speed; one speedometer on the cluster is enough.
         val enabled = AirPlayPersistence.loadClusterSpeedometerEnabled(context) &&
-            !com.shilapi.xcertplay.airplay.ClusterPlayerSettings.enabled(context)
+            !com.shilapi.xcertplay.airplay.ClusterPlayerSettings.enabled(context) &&
+            !com.shilapi.xcertplay.airplay.UltraSettings.enabled(context)
         if (enabled && (useAlbumColor || animatedBackground)) {
             if (stopObservingArtwork == null) {
                 stopObservingArtwork = ClusterMusicState.observe { snapshot ->

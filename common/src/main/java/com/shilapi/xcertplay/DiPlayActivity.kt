@@ -126,6 +126,7 @@ internal enum class SettingsSection {
     EXPERIMENTAL_DISPLAY,
     ADVANCED_MEDIA,
     AMBIENT_LIGHTING,
+    ULTRA_STYLE,
     CAR_BUTTON,
     AUDIO_ROUTING,
     NAVIGATION_WHEEL,
@@ -165,6 +166,7 @@ internal object SettingsInformationArchitecture {
             SettingsSection.ADVANCED_MEDIA,
             SettingsSection.NAVIGATION_WHEEL,
             SettingsSection.AMBIENT_LIGHTING,
+            SettingsSection.ULTRA_STYLE,
         ),
     )
 }
@@ -2200,6 +2202,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 AmbientMusicSettings.save(this, AmbientMusicSettings.load(this).copy(carRhythmFeed = on))
             }
         }
+        filteredSection(content, SettingsSection.ULTRA_STYLE,
+            getString(R.string.settings_ultra_title), R.drawable.ic_dp_dashboard) { card ->
+            ultraControls(card)
+        }
         filteredSection(content, SettingsSection.LOCATION,
             getString(R.string.location), R.drawable.ic_dp_navigation) { card ->
             toggle(card, getString(R.string.report_location_to_iphone),
@@ -2288,14 +2294,17 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             if (clusterMapEnabled) {
                 val physicalCluster = clusterDisplay != null || adbCluster || diLink3
                 val player = com.shilapi.xcertplay.airplay.ClusterPlayerSettings.selected(this)
-                if (physicalCluster || player) {
+                val ultra = com.shilapi.xcertplay.airplay.UltraSettings.selected(this)
+                if (physicalCluster || player || ultra) {
                     choice(card, getString(R.string.settings_cluster_player_mode), listOf(
-                        getString(R.string.settings_cluster_player_map), getString(R.string.settings_cluster_player)),
-                        if (player) 1 else 0, reconnects = false) {
-                        com.shilapi.xcertplay.airplay.ClusterPlayerSettings.save(this, it == 1)
+                        getString(R.string.settings_cluster_player_map), getString(R.string.settings_cluster_player),
+                        getString(R.string.settings_cluster_ultra)),
+                        com.shilapi.xcertplay.airplay.UltraSettings.view(this), reconnects = false) {
+                        com.shilapi.xcertplay.airplay.UltraSettings.saveView(this, it)
                         render()
                     }
                     card.addView(label(getString(R.string.settings_cluster_player_description), 14, MUTED))
+                    if (ultra && !player) card.addView(label(getString(R.string.settings_cluster_ultra_description), 14, MUTED))
                 }
                 if (player) {
                     toggle(card, getString(R.string.settings_cluster_background_motion),
@@ -6559,6 +6568,45 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         parent.addView(dependent)
     }
 
+
+    // The Ultra-style layer: one gauge style and accent for the cluster gauges and the side panel.
+    // The cluster view itself is chosen in the dashboard map card (View · Ultra).
+    private fun ultraControls(card: LinearLayout) {
+        card.addView(label(getString(R.string.settings_ultra_description), 14, MUTED))
+        toggle(card, getString(R.string.settings_ultra_side_panel), getString(R.string.settings_ultra_side_panel_description),
+            com.shilapi.xcertplay.airplay.UltraSettings.sidePanel(this)) {
+            com.shilapi.xcertplay.airplay.UltraSettings.saveSidePanel(this, it)
+        }
+        val styles = com.shilapi.xcertplay.airplay.UltraSettings.Style.entries
+        choice(card, getString(R.string.settings_ultra_style), listOf(
+            getString(R.string.settings_ultra_style_classic),
+            getString(R.string.settings_ultra_style_sport),
+            getString(R.string.settings_ultra_style_minimal),
+        ), styles.indexOf(com.shilapi.xcertplay.airplay.UltraSettings.style(this)), reconnects = false) {
+            com.shilapi.xcertplay.airplay.UltraSettings.saveStyle(this, styles[it])
+        }
+        val accents = com.shilapi.xcertplay.airplay.UltraSettings.Accent.entries
+        choice(card, getString(R.string.settings_ultra_accent), listOf(
+            getString(R.string.settings_ultra_accent_album),
+            getString(R.string.settings_ultra_accent_blue),
+            getString(R.string.settings_ultra_accent_teal),
+            getString(R.string.settings_ultra_accent_amber),
+            getString(R.string.settings_ultra_accent_red),
+            getString(R.string.settings_ultra_accent_violet),
+            getString(R.string.settings_ultra_accent_white),
+        ), accents.indexOf(com.shilapi.xcertplay.airplay.UltraSettings.accent(this)), reconnects = false) {
+            com.shilapi.xcertplay.airplay.UltraSettings.saveAccent(this, accents[it])
+        }
+        toggle(card, getString(R.string.settings_ultra_vehicle), getString(R.string.settings_ultra_vehicle_description),
+            com.shilapi.xcertplay.airplay.UltraSettings.vehicle(this)) {
+            com.shilapi.xcertplay.airplay.UltraSettings.saveVehicle(this, it)
+        }
+        toggle(card, getString(R.string.settings_ultra_fit_visible), getString(R.string.settings_ultra_fit_visible_description),
+            com.shilapi.xcertplay.airplay.ClusterPlayerSettings.fitVisible(this)) {
+            com.shilapi.xcertplay.airplay.ClusterPlayerSettings.saveFitVisible(this, it)
+        }
+        card.addView(label(getString(R.string.settings_ultra_where), 14, MUTED))
+    }
 
     private fun filteredSection(
         parent: LinearLayout,

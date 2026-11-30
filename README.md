@@ -10,6 +10,12 @@
 
 ![DiPlay home](site/assets/home.png)
 
+## Diplayultra: Ultra-style gauges
+
+This fork adds an **Ultra-style layer** on top of DiPlay: animated speed and battery gauges around the live CarPlay map on the instrument cluster, and a matching panel next to CarPlay on the centre screen, in one gauge style (Classic, Sport, Minimal) and one accent colour (fixed, or taken from the album artwork). It is off by default. Turn it on with **Settings → Advanced → CarPlay map on dashboard → View · Ultra** and **Settings → Advanced → Ultra-style gauges**.
+
+It is **not Apple's CarPlay Ultra**, which only runs in cars whose maker works with Apple. DiPlay draws these gauges itself from read-only vehicle readings over ADB, and the car's own warning lights stay in charge. See [Ultra-style gauges](docs/ULTRA_STYLE.md).
+
 ## 0.2.22 — public preview
 
 Install on the **car**, not the iPhone. No jailbreak, dongle, Mac, account or authentication server is required for use. Core CarPlay does not require ADB; optional dashboard, battery, wheel-speed and parked-video features do. Your head unit must permit APK installation. The APK supports Android 7.0+ (API 24); on Android 7.0–8.1, wired CarPlay is confirmed on one car and wireless is not yet confirmed on a vehicle. Wireless supports Wi-Fi Direct, the car’s existing hotspot or Existing Wi-Fi / Same LAN. Android 7.0–9 Wi-Fi Direct uses a firmware-dependent legacy path with generated group credentials and unverified requested frequency; see [Android 9 Wi-Fi Direct](docs/ANDROID9_WIFI_DIRECT.md). Android 10+ verifies its negotiated group frequency.
@@ -48,6 +54,7 @@ BYD DiLink 4.0 / Android 10 clean-install validation result.
 - [Install and connect](docs/INSTALL.md)
 - [Compatibility and troubleshooting](docs/COMPATIBILITY.md)
 - [Smooth wireless CarPlay](docs/SMOOTH_WIRELESS.md)
+- [Ultra-style gauges](docs/ULTRA_STYLE.md)
 - [Privacy and diagnostic reports](docs/PRIVACY.md)
 - [Build from source](docs/BUILD.md) — select `mobile` for the main DiPlay app; `maphost` is a map sample.
 - [Validation](docs/VALIDATION.md)

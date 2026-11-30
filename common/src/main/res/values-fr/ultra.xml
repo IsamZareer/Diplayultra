@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_cluster_ultra">Ultra (expérimental)</string>
+    <string name="settings_cluster_ultra_description">Ultra conserve la carte CarPlay en direct et son guidage pas à pas, et DiPlay dessine ses propres jauges de vitesse et de batterie sur les côtés. Choisissez le style et la couleur dans Avancé → Jauges style Ultra.</string>
+    <string name="settings_ultra_title">Jauges style Ultra (expérimental)</string>
+    <string name="settings_ultra_description">La version de DiPlay d’un tableau de bord style Ultra : des jauges animées autour de la carte CarPlay sur le tableau de bord et un panneau assorti à côté de CarPlay. Ce n’est pas CarPlay Ultra d’Apple. Les valeurs sont lues via ADB, affichent — lorsqu’elles sont indisponibles et ne remplacent jamais les voyants d’alerte de la voiture.</string>
+    <string name="settings_ultra_side_panel">Panneau latéral style Ultra</string>
+    <string name="settings_ultra_side_panel_description">Le panneau latéral à côté de CarPlay affiche une horloge, une jauge de batterie avec l’autonomie, les pneus et le morceau en cours dans le style ci-dessous. Activez d’abord le panneau latéral dans Affichage.</string>
+    <string name="settings_ultra_style">Style des jauges</string>
+    <string name="settings_ultra_style_classic">Classique</string>
+    <string name="settings_ultra_style_sport">Sport</string>
+    <string name="settings_ultra_style_minimal">Minimal</string>
+    <string name="settings_ultra_accent">Couleur d’accent</string>
+    <string name="settings_ultra_accent_album">Pochette d’album</string>
+    <string name="settings_ultra_accent_blue">Bleu</string>
+    <string name="settings_ultra_accent_teal">Bleu-vert</string>
+    <string name="settings_ultra_accent_amber">Ambre</string>
+    <string name="settings_ultra_accent_red">Rouge</string>
+    <string name="settings_ultra_accent_violet">Violet</string>
+    <string name="settings_ultra_accent_white">Blanc</string>
+    <string name="settings_ultra_vehicle">Afficher le rapport, la batterie et l’autonomie</string>
+    <string name="settings_ultra_vehicle_description">Lus via ADB. Désactivé, la jauge de droite devient une horloge.</string>
+    <string name="settings_ultra_fit_visible">Ajuster les jauges entre les bandeaux natifs</string>
+    <string name="settings_ultra_fit_visible_description">Pour les tableaux de bord avec des bandeaux d’informations en haut et en bas. Partagé avec le lecteur. S’applique immédiatement.</string>
+    <string name="settings_ultra_where">Pour afficher les jauges sur le tableau de bord, activez la carte du tableau de bord et choisissez Affichage · Ultra.</string>
+</resources>

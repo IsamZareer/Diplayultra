@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_cluster_ultra">Ultra (sperimentale)</string>
+    <string name="settings_cluster_ultra_description">Ultra mantiene la mappa CarPlay dal vivo e le indicazioni passo passo, e DiPlay disegna i propri indicatori di velocità e batteria ai lati. Scegli stile e colore in Avanzate → Indicatori stile Ultra.</string>
+    <string name="settings_ultra_title">Indicatori stile Ultra (sperimentale)</string>
+    <string name="settings_ultra_description">La versione di DiPlay di un cruscotto stile Ultra: indicatori animati attorno alla mappa CarPlay sul cruscotto e un pannello coordinato accanto a CarPlay. Non è CarPlay Ultra di Apple. I valori vengono letti tramite ADB, mostrano — quando non disponibili e non sostituiscono mai le spie di avviso dell’auto.</string>
+    <string name="settings_ultra_side_panel">Pannello laterale stile Ultra</string>
+    <string name="settings_ultra_side_panel_description">Il pannello laterale accanto a CarPlay mostra un orologio, un indicatore della batteria con autonomia, gli pneumatici e il brano in riproduzione nello stile qui sotto. Attiva prima il pannello laterale in Schermo.</string>
+    <string name="settings_ultra_style">Stile indicatori</string>
+    <string name="settings_ultra_style_classic">Classico</string>
+    <string name="settings_ultra_style_sport">Sport</string>
+    <string name="settings_ultra_style_minimal">Minimale</string>
+    <string name="settings_ultra_accent">Colore d’accento</string>
+    <string name="settings_ultra_accent_album">Copertina dell’album</string>
+    <string name="settings_ultra_accent_blue">Blu</string>
+    <string name="settings_ultra_accent_teal">Verde acqua</string>
+    <string name="settings_ultra_accent_amber">Ambra</string>
+    <string name="settings_ultra_accent_red">Rosso</string>
+    <string name="settings_ultra_accent_violet">Viola</string>
+    <string name="settings_ultra_accent_white">Bianco</string>
+    <string name="settings_ultra_vehicle">Mostra marcia, batteria e autonomia</string>
+    <string name="settings_ultra_vehicle_description">Letti tramite ADB. Se disattivato, l’indicatore destro diventa un orologio.</string>
+    <string name="settings_ultra_fit_visible">Adatta gli indicatori tra le fasce native</string>
+    <string name="settings_ultra_fit_visible_description">Per cruscotti con fasce di informazioni del veicolo in alto e in basso. Condiviso con il lettore. Si applica subito.</string>
+    <string name="settings_ultra_where">Per mostrare gli indicatori sul cruscotto, attiva la mappa sul cruscotto e scegli Vista · Ultra.</string>
+</resources>

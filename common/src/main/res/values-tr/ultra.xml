@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_cluster_ultra">Ultra (deneysel)</string>
+    <string name="settings_cluster_ultra_description">Ultra canlı CarPlay haritasını ve adım adım yol tarifini korur; DiPlay kendi hız ve batarya göstergelerini kenarlara çizer. Gösterge stilini ve rengini Gelişmiş → Ultra tarzı göstergeler bölümünden seçin.</string>
+    <string name="settings_ultra_title">Ultra tarzı göstergeler (deneysel)</string>
+    <string name="settings_ultra_description">DiPlay\'in kendi Ultra tarzı gösterge paneli yorumu: gösterge panelindeki CarPlay haritasının çevresinde animasyonlu göstergeler ve CarPlay\'in yanında uyumlu bir panel. Bu, Apple\'ın CarPlay Ultra\'sı değildir. Değerler ADB üzerinden okunur, alınamadığında — gösterir ve aracın uyarı ışıklarının yerini asla almaz.</string>
+    <string name="settings_ultra_side_panel">Ultra tarzı yan panel</string>
+    <string name="settings_ultra_side_panel_description">CarPlay\'in yanındaki yan panel; saati, menzilli batarya göstergesini, lastikleri ve çalan şarkıyı aşağıdaki stilde gösterir. Önce Ekran bölümünden yan paneli açın.</string>
+    <string name="settings_ultra_style">Gösterge stili</string>
+    <string name="settings_ultra_style_classic">Klasik</string>
+    <string name="settings_ultra_style_sport">Spor</string>
+    <string name="settings_ultra_style_minimal">Minimal</string>
+    <string name="settings_ultra_accent">Vurgu rengi</string>
+    <string name="settings_ultra_accent_album">Albüm kapağı</string>
+    <string name="settings_ultra_accent_blue">Mavi</string>
+    <string name="settings_ultra_accent_teal">Camgöbeği</string>
+    <string name="settings_ultra_accent_amber">Kehribar</string>
+    <string name="settings_ultra_accent_red">Kırmızı</string>
+    <string name="settings_ultra_accent_violet">Mor</string>
+    <string name="settings_ultra_accent_white">Beyaz</string>
+    <string name="settings_ultra_vehicle">Vites, batarya ve menzili göster</string>
+    <string name="settings_ultra_vehicle_description">ADB üzerinden okunur. Kapalıyken sağdaki gösterge saate dönüşür.</string>
+    <string name="settings_ultra_fit_visible">Göstergeleri orijinal şeritlerin arasına sığdır</string>
+    <string name="settings_ultra_fit_visible_description">Üstte ve altta araç bilgisi şeritleri olan gösterge panelleri için. Oynatıcıyla ortaktır. Hemen uygulanır.</string>
+    <string name="settings_ultra_where">Göstergeleri gösterge panelinde göstermek için gösterge paneli haritasını açın ve Görünüm · Ultra\'yı seçin.</string>
+</resources>

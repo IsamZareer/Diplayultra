@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_cluster_ultra">Ultra (експериментально)</string>
+    <string name="settings_cluster_ultra_description">Ultra зберігає живу карту CarPlay і покрокові підказки, а DiPlay малює збоку власні шкали швидкості й батареї. Стиль і колір шкал вибираються в розділі Додатково → Шкали в стилі Ultra.</string>
+    <string name="settings_ultra_title">Шкали в стилі Ultra (експериментально)</string>
+    <string name="settings_ultra_description">Власна версія DiPlay панелі приладів у стилі Ultra: анімовані шкали навколо карти CarPlay на панелі приладів і така сама панель поруч із CarPlay. Це не CarPlay Ultra від Apple. Значення зчитуються через ADB, за відсутності показується —, і вони ніколи не замінюють попереджувальні індикатори автомобіля.</string>
+    <string name="settings_ultra_side_panel">Бічна панель у стилі Ultra</string>
+    <string name="settings_ultra_side_panel_description">Бічна панель поруч із CarPlay показує годинник, шкалу батареї із запасом ходу, шини й поточну пісню у вибраному нижче стилі. Спершу ввімкніть бічну панель у розділі Екран.</string>
+    <string name="settings_ultra_style">Стиль шкал</string>
+    <string name="settings_ultra_style_classic">Класичний</string>
+    <string name="settings_ultra_style_sport">Спортивний</string>
+    <string name="settings_ultra_style_minimal">Мінімалістичний</string>
+    <string name="settings_ultra_accent">Акцентний колір</string>
+    <string name="settings_ultra_accent_album">Обкладинка альбому</string>
+    <string name="settings_ultra_accent_blue">Синій</string>
+    <string name="settings_ultra_accent_teal">Бірюзовий</string>
+    <string name="settings_ultra_accent_amber">Бурштиновий</string>
+    <string name="settings_ultra_accent_red">Червоний</string>
+    <string name="settings_ultra_accent_violet">Фіолетовий</string>
+    <string name="settings_ultra_accent_white">Білий</string>
+    <string name="settings_ultra_vehicle">Показувати передачу, батарею і запас ходу</string>
+    <string name="settings_ultra_vehicle_description">Зчитуються через ADB. Якщо вимкнено, права шкала стає годинником.</string>
+    <string name="settings_ultra_fit_visible">Розміщувати шкали між штатними смугами</string>
+    <string name="settings_ultra_fit_visible_description">Для панелей приладів зі смугами інформації про автомобіль угорі й унизу. Спільне налаштування з плеєром. Застосовується одразу.</string>
+    <string name="settings_ultra_where">Щоб показати шкали на панелі приладів, увімкніть карту на панелі приладів і виберіть Вигляд · Ultra.</string>
+</resources>

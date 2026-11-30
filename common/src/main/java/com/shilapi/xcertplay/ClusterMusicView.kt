@@ -24,6 +24,7 @@ internal class ClusterMusicView(context: Context) : View(context) {
     private val main = Handler(Looper.getMainLooper())
     private var stopState: (() -> Unit)? = null
     private var stopSettings: (() -> Unit)? = null
+    private var stopUltra: (() -> Unit)? = null
     private var snapshot = ClusterMusicState.Snapshot()
     private var previousArtwork: Bitmap? = null
     private var previousInfo: CarPlayNowPlaying? = null
@@ -50,6 +51,7 @@ internal class ClusterMusicView(context: Context) : View(context) {
             visibleUntil = SystemClock.elapsedRealtime() + TEMPORARY_MILLIS
             updateVisibility()
         }
+        stopUltra = com.shilapi.xcertplay.airplay.UltraSettings.observe(context) { updateVisibility() }
         stopState = ClusterMusicState.observe {
             val visualChanged = snapshot.artwork !== it.artwork || snapshot.info.title != it.info.title ||
                 snapshot.info.artist != it.info.artist || snapshot.info.album != it.info.album ||
@@ -79,6 +81,7 @@ internal class ClusterMusicView(context: Context) : View(context) {
     override fun onDetachedFromWindow() {
         stopState?.invoke(); stopState = null
         stopSettings?.invoke(); stopSettings = null
+        stopUltra?.invoke(); stopUltra = null
         main.removeCallbacksAndMessages(null)
         visibility = GONE
         snapshot = ClusterMusicState.Snapshot()
@@ -94,8 +97,10 @@ internal class ClusterMusicView(context: Context) : View(context) {
         val hasTrack = !snapshot.info.title.isNullOrBlank() || !snapshot.info.artist.isNullOrBlank()
         val permanent = ClusterMusicSettings.permanent(context)
         val remaining = visibleUntil - SystemClock.elapsedRealtime()
-        captionVisible = ClusterMusicSettings.enabled(context) && hasTrack && remaining > 0
-        visibility = if (ClusterMusicSettings.enabled(context) && hasTrack && (permanent || captionVisible)) VISIBLE else GONE
+        // The Ultra gauges show the song in their own pill; the card would cover the map a second time.
+        val enabled = ClusterMusicSettings.enabled(context) && !com.shilapi.xcertplay.airplay.UltraSettings.enabled(context)
+        captionVisible = enabled && hasTrack && remaining > 0
+        visibility = if (enabled && hasTrack && (permanent || captionVisible)) VISIBLE else GONE
         // The caption expires even when permanent artwork keeps the view visible.
         if (visibility == VISIBLE && remaining > 0) {
             // Wake for the fade-out, then stop drawing after the deadline. No idle frame loop.

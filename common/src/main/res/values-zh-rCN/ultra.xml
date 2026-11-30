@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_cluster_ultra">Ultra（实验性）</string>
+    <string name="settings_cluster_ultra_description">Ultra 保留实时 CarPlay 地图及逐向导航，DiPlay 在两侧绘制自己的车速和电量仪表。请在“高级 → Ultra 风格仪表”中选择仪表样式和颜色。</string>
+    <string name="settings_ultra_title">Ultra 风格仪表（实验性）</string>
+    <string name="settings_ultra_description">DiPlay 自制的 Ultra 风格仪表：在仪表盘的 CarPlay 地图周围显示动态仪表，并在 CarPlay 旁显示风格一致的面板。这不是 Apple 的 CarPlay Ultra。数值通过 ADB 读取，无法获取时显示 —，且绝不替代车辆的警告灯。</string>
+    <string name="settings_ultra_side_panel">Ultra 风格侧边面板</string>
+    <string name="settings_ultra_side_panel_description">CarPlay 旁的侧边面板以下方样式显示时钟、带续航里程的电量仪表、轮胎和当前歌曲。请先在“显示”中打开侧边面板。</string>
+    <string name="settings_ultra_style">仪表样式</string>
+    <string name="settings_ultra_style_classic">经典</string>
+    <string name="settings_ultra_style_sport">运动</string>
+    <string name="settings_ultra_style_minimal">极简</string>
+    <string name="settings_ultra_accent">强调色</string>
+    <string name="settings_ultra_accent_album">专辑封面</string>
+    <string name="settings_ultra_accent_blue">蓝色</string>
+    <string name="settings_ultra_accent_teal">青色</string>
+    <string name="settings_ultra_accent_amber">琥珀色</string>
+    <string name="settings_ultra_accent_red">红色</string>
+    <string name="settings_ultra_accent_violet">紫色</string>
+    <string name="settings_ultra_accent_white">白色</string>
+    <string name="settings_ultra_vehicle">显示挡位、电量和续航</string>
+    <string name="settings_ultra_vehicle_description">通过 ADB 读取。关闭后，右侧仪表变为时钟。</string>
+    <string name="settings_ultra_fit_visible">将仪表置于原厂信息条之间</string>
+    <string name="settings_ultra_fit_visible_description">适用于上下带有车辆信息条的仪表盘。与播放器共用。立即生效。</string>
+    <string name="settings_ultra_where">如需在仪表盘上显示仪表，请打开仪表盘地图并选择“视图 · Ultra”。</string>
+</resources>

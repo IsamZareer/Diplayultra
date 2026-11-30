@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_cluster_ultra">Ultra (экспериментально)</string>
+    <string name="settings_cluster_ultra_description">Ultra сохраняет живую карту CarPlay и пошаговые подсказки, а DiPlay рисует по бокам собственные шкалы скорости и батареи. Стиль и цвет шкал выбираются в разделе Дополнительно → Шкалы в стиле Ultra.</string>
+    <string name="settings_ultra_title">Шкалы в стиле Ultra (экспериментально)</string>
+    <string name="settings_ultra_description">Собственная версия DiPlay приборной панели в стиле Ultra: анимированные шкалы вокруг карты CarPlay на приборной панели и такая же панель рядом с CarPlay. Это не CarPlay Ultra от Apple. Значения читаются через ADB, при отсутствии показывается —, и они никогда не заменяют предупреждающие индикаторы автомобиля.</string>
+    <string name="settings_ultra_side_panel">Боковая панель в стиле Ultra</string>
+    <string name="settings_ultra_side_panel_description">Боковая панель рядом с CarPlay показывает часы, шкалу батареи с запасом хода, шины и текущую песню в выбранном ниже стиле. Сначала включите боковую панель в разделе Экран.</string>
+    <string name="settings_ultra_style">Стиль шкал</string>
+    <string name="settings_ultra_style_classic">Классический</string>
+    <string name="settings_ultra_style_sport">Спортивный</string>
+    <string name="settings_ultra_style_minimal">Минималистичный</string>
+    <string name="settings_ultra_accent">Акцентный цвет</string>
+    <string name="settings_ultra_accent_album">Обложка альбома</string>
+    <string name="settings_ultra_accent_blue">Синий</string>
+    <string name="settings_ultra_accent_teal">Бирюзовый</string>
+    <string name="settings_ultra_accent_amber">Янтарный</string>
+    <string name="settings_ultra_accent_red">Красный</string>
+    <string name="settings_ultra_accent_violet">Фиолетовый</string>
+    <string name="settings_ultra_accent_white">Белый</string>
+    <string name="settings_ultra_vehicle">Показывать передачу, батарею и запас хода</string>
+    <string name="settings_ultra_vehicle_description">Читаются через ADB. Если выключено, правая шкала становится часами.</string>
+    <string name="settings_ultra_fit_visible">Размещать шкалы между штатными полосами</string>
+    <string name="settings_ultra_fit_visible_description">Для приборных панелей с полосами информации об автомобиле сверху и снизу. Общая настройка с плеером. Применяется сразу.</string>
+    <string name="settings_ultra_where">Чтобы показать шкалы на приборной панели, включите карту на приборной панели и выберите Вид · Ultra.</string>
+</resources>

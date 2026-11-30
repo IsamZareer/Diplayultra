@@ -713,6 +713,11 @@ open class CarPlayHostActivity : ComponentActivity() {
     private var sidePanel: LinearLayout? = null
     // Everything on the panel's card, in one layout so the resize blur covers it as a whole.
     private var sidePanelContents: LinearLayout? = null
+    // The Ultra layout of the panel (UltraPanelView), shown instead of the classic clock, battery and tyres.
+    private var sidePanelUltra: UltraPanelView? = null
+    // Battery and range for the Ultra panel when DiPlay does not already read them for the iPhone.
+    private var stopSidePanelVehicle: (() -> Unit)? = null
+    @Volatile private var sidePanelVehicle: com.shilapi.xcertplay.hud.ClusterVehicleReading? = null
     private var sidePanelBattery: TextView? = null
     // The side panel's tyres (TPMS), front left, front right, rear left, rear right; hidden without a reading.
     private var sidePanelTyres: LinearLayout? = null
@@ -2324,6 +2329,8 @@ open class CarPlayHostActivity : ComponentActivity() {
         }
         contents.addView(sidePanelBattery)
         contents.addView(buildSidePanelTyres())
+        sidePanelUltra = UltraPanelView(this).apply { visibility = View.GONE }
+            .also { contents.addView(it, LinearLayout.LayoutParams(-1, -1)) }
         return panel
     }
 
@@ -2816,7 +2823,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         sidePanelShown = show
         sidePanel?.visibility = if (show) View.VISIBLE else View.GONE
         mainHandler.removeCallbacks(sidePanelTick)
-        if (show) startSidePanelTyres() else com.shilapi.xcertplay.hud.BydTyreStatus.stop()
+        if (show) startSidePanelTyres() else stopSidePanelReaders()
         if (show) sidePanelTick.run()
         if (show) showSidePanelGripHint()
         updateVideoLayout(view.width, view.height)
@@ -2826,13 +2833,24 @@ open class CarPlayHostActivity : ComponentActivity() {
         sidePanelShown = false
         sidePanel?.visibility = View.GONE
         mainHandler.removeCallbacks(sidePanelTick)
-        com.shilapi.xcertplay.hud.BydTyreStatus.stop()
+        stopSidePanelReaders()
         videoView?.let { placeSidePanelTab(it.width, it.height) }
     }
 
     // Tyres through the head unit's adb shell; the reader stops by itself where there is no BYD autoservice.
     private fun startSidePanelTyres() {
         com.shilapi.xcertplay.hud.BydTyreStatus.start(this)
+        if (stopSidePanelVehicle == null && com.shilapi.xcertplay.airplay.UltraSettings.sidePanel(this) &&
+            !com.shilapi.xcertplay.hud.BydOutputSettings.batteryToIphoneActive(this)) {
+            stopSidePanelVehicle = com.shilapi.xcertplay.hud.BydClusterVehicleReader.observe(this) { sidePanelVehicle = it }
+        }
+    }
+
+    private fun stopSidePanelReaders() {
+        com.shilapi.xcertplay.hud.BydTyreStatus.stop()
+        stopSidePanelVehicle?.invoke()
+        stopSidePanelVehicle = null
+        sidePanelVehicle = null
     }
 
     // Stops the hints and the blur of a host that goes away.
@@ -2868,6 +2886,24 @@ open class CarPlayHostActivity : ComponentActivity() {
         val battery = if (com.shilapi.xcertplay.hud.BydOutputSettings.batteryToIphoneActive(this)) {
             com.shilapi.xcertplay.hud.BydNavigationOutputs.batteryStatus(applicationContext).snapshot()
         } else null
+        val ultra = sidePanelUltra
+        val ultraOn = ultra != null && com.shilapi.xcertplay.airplay.UltraSettings.sidePanel(this)
+        sidePanelContents?.getChildAt(0)?.visibility = if (ultraOn) View.GONE else View.VISIBLE
+        sidePanelBattery?.visibility = if (ultraOn) View.GONE else View.VISIBLE
+        if (ultra != null && ultraOn) {
+            // Switched on while the panel was open: start the battery reader the panel now needs.
+            if (sidePanelShown) startSidePanelTyres()
+            sidePanelTyres?.visibility = View.GONE
+            ultra.visibility = View.VISIBLE
+            ultra.setNight(appNight)
+            val reading = sidePanelVehicle?.fresh(android.os.SystemClock.elapsedRealtime())
+            if (battery != null) ultra.setBattery(battery.batteryPercent, battery.rangeKm)
+            else ultra.setBattery(reading?.batteryPercent, reading?.rangeKm)
+            ultra.setTyres(com.shilapi.xcertplay.hud.BydTyreStatus.latest())
+            ultra.invalidate()
+            return
+        }
+        ultra?.visibility = View.GONE
         sidePanelBattery?.text = battery?.let { "🔋 ${Math.round(it.batteryPercent)} %  ·  ${it.rangeKm} km" }.orEmpty()
         val tyres = com.shilapi.xcertplay.hud.BydTyreStatus.latest()
         sidePanelTyres?.visibility = if (tyres == null) View.GONE else View.VISIBLE

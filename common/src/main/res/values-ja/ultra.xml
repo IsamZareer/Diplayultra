@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_cluster_ultra">Ultra（実験的機能）</string>
+    <string name="settings_cluster_ultra_description">UltraはCarPlayのライブ地図とターンバイターン案内をそのまま表示し、DiPlayが速度とバッテリーのメーターを左右に描画します。メーターのスタイルと色は「詳細設定 → Ultraスタイルのメーター」で選べます。</string>
+    <string name="settings_ultra_title">Ultraスタイルのメーター（実験的機能）</string>
+    <string name="settings_ultra_description">DiPlay独自のUltraスタイルのメーター表示です。メーターのCarPlay地図の周りにアニメーション付きのゲージを表示し、CarPlayの横にも同じデザインのパネルを表示します。これはAppleのCarPlay Ultraではありません。値はADB経由で読み取り、取得できない場合は—と表示されます。車両の警告灯の代わりにはなりません。</string>
+    <string name="settings_ultra_side_panel">Ultraスタイルのサイドパネル</string>
+    <string name="settings_ultra_side_panel_description">CarPlay横のサイドパネルに、時計、航続距離付きのバッテリーゲージ、タイヤ、再生中の曲を下のスタイルで表示します。先に「画面表示」でサイドパネルをオンにしてください。</string>
+    <string name="settings_ultra_style">メーターのスタイル</string>
+    <string name="settings_ultra_style_classic">クラシック</string>
+    <string name="settings_ultra_style_sport">スポーツ</string>
+    <string name="settings_ultra_style_minimal">ミニマル</string>
+    <string name="settings_ultra_accent">アクセントカラー</string>
+    <string name="settings_ultra_accent_album">アルバムアートワーク</string>
+    <string name="settings_ultra_accent_blue">ブルー</string>
+    <string name="settings_ultra_accent_teal">ティール</string>
+    <string name="settings_ultra_accent_amber">アンバー</string>
+    <string name="settings_ultra_accent_red">レッド</string>
+    <string name="settings_ultra_accent_violet">バイオレット</string>
+    <string name="settings_ultra_accent_white">ホワイト</string>
+    <string name="settings_ultra_vehicle">シフト位置、バッテリー、航続距離を表示</string>
+    <string name="settings_ultra_vehicle_description">ADB経由で読み取ります。オフにすると右側のメーターは時計になります。</string>
+    <string name="settings_ultra_fit_visible">純正の帯表示の間にメーターを収める</string>
+    <string name="settings_ultra_fit_visible_description">上下に車両情報の帯があるメーター向けです。プレーヤーと共通の設定です。すぐに反映されます。</string>
+    <string name="settings_ultra_where">メーターにゲージを表示するには、メーター地図をオンにして「表示 · Ultra」を選んでください。</string>
+</resources>

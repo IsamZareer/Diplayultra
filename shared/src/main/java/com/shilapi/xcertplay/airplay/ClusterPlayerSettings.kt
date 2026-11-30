@@ -15,7 +15,10 @@ object ClusterPlayerSettings {
     fun speed(context: Context) = prefs(context).getBoolean(SPEED, false)
     fun vehicle(context: Context) = prefs(context).getBoolean(VEHICLE, false)
     fun fitVisible(context: Context) = prefs(context).getBoolean(FIT_VISIBLE, true)
-    fun save(context: Context, selected: Boolean) { prefs(context).edit().putBoolean(MODE, selected).apply() }
+    /** Selecting the player clears the Ultra view ([UltraSettings]): they are two choices of one setting. */
+    fun save(context: Context, selected: Boolean) {
+        prefs(context).edit().putBoolean(MODE, selected).apply { if (selected) putBoolean("cluster_player_ultra", false) }.apply()
+    }
     fun saveSpeed(context: Context, show: Boolean) { prefs(context).edit().putBoolean(SPEED, show).apply() }
     fun saveVehicle(context: Context, show: Boolean) { prefs(context).edit().putBoolean(VEHICLE, show).apply() }
     fun saveFitVisible(context: Context, fit: Boolean) { prefs(context).edit().putBoolean(FIT_VISIBLE, fit).apply() }
