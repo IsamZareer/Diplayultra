@@ -200,9 +200,10 @@ class UltraClusterTest {
             val activity = Robolectric.buildActivity(Activity::class.java).setup().visible()
             var speed: ((Int?) -> Unit)? = null
             var vehicle: ((ClusterVehicleReading) -> Unit)? = null
+            var now = 50_000L
             val view = UltraClusterView(activity.get(),
                 observeVehicle = { listener -> vehicle = listener; { } },
-                observeSpeed = { listener -> speed = listener; { } })
+                observeSpeed = { listener -> speed = listener; { } }, clock = { now })
             activity.get().setContentView(view); idle()
             if (withData) {
                 speed!!(72)
@@ -213,6 +214,9 @@ class UltraClusterTest {
             view.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY))
             view.layout(0, 0, 1920, 720)
+            // Let the ignition sweep finish and the needles settle before the capture.
+            now += UltraGauge.SWEEP_TOTAL_MILLIS + 1
+            repeat(200) { now += 16; view.step(now) }
             val bitmap = Bitmap.createBitmap(1920, 720, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.rgb(40, 70, 60)) }
             view.draw(Canvas(bitmap))
             // The middle of the map stays clear; the sides are darkened behind the dials.
@@ -271,6 +275,11 @@ class UltraClusterTest {
             val bitmap = Bitmap.createBitmap(size.first, size.second, Bitmap.Config.ARGB_8888)
                 .apply { eraseColor(if (night) Color.BLACK else Color.WHITE) }
             repeat(60) { panel.draw(Canvas(bitmap)); shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(16)) }
+            // The activity lays the panel out at its own window size while idling; capture at the panel's size.
+            panel.measure(View.MeasureSpec.makeMeasureSpec(size.first, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(size.second, View.MeasureSpec.EXACTLY))
+            panel.layout(0, 0, size.first, size.second)
+            bitmap.eraseColor(if (night) Color.BLACK else Color.WHITE)
             panel.draw(Canvas(bitmap))
             java.io.FileOutputStream(File(out, "panel-$name-${if (night) "night" else "day"}.png"))
                 .use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }

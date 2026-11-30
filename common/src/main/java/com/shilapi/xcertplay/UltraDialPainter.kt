@@ -30,13 +30,15 @@ internal class UltraDialPainter {
      * @param fraction where the value sits on the scale (0–1).
      * @param majorTicks number of intervals between labelled ticks (Classic only); 0 for none.
      * @param minorPerMajor minor ticks per major interval (Classic only).
-     * @param labels text for each major tick (Classic only), or null for unlabelled ticks.
+     * @param labels text for each major tick (Classic only), or null for unlabelled ticks; an empty text skips that label.
+     * @param foreground colour of the track, ticks, labels and needle: white on a dark background, dark on a light one.
      */
     fun draw(
         canvas: Canvas, cx: Float, cy: Float, radius: Float, fraction: Float, color: Int,
         style: UltraSettings.Style, majorTicks: Int = 0, minorPerMajor: Int = 0, labels: List<String>? = null,
-        showNeedle: Boolean = true,
+        showNeedle: Boolean = true, foreground: Int = Color.WHITE,
     ) {
+        this.foreground = foreground
         when (style) {
             UltraSettings.Style.CLASSIC -> classic(canvas, cx, cy, radius, fraction, color, majorTicks, minorPerMajor, labels, showNeedle)
             UltraSettings.Style.SPORT -> sport(canvas, cx, cy, radius, fraction, color)
@@ -44,10 +46,13 @@ internal class UltraDialPainter {
         }
     }
 
+    private var foreground = Color.WHITE
+    private fun fg(alpha: Int) = UltraGauge.withAlpha(foreground, alpha)
+
     private fun arcs(canvas: Canvas, cx: Float, cy: Float, radius: Float, fraction: Float, color: Int, width: Float, glowing: Boolean) {
         oval.set(cx - radius, cy - radius, cx + radius, cy + radius)
         track.strokeWidth = width
-        track.color = Color.argb(46, 255, 255, 255)
+        track.color = fg(46)
         canvas.drawArc(oval, UltraGauge.START_DEGREES, UltraGauge.SWEEP_DEGREES, false, track)
         if (fraction <= 0f) return
         val sweep = UltraGauge.SWEEP_DEGREES * fraction.coerceIn(0f, 1f)
@@ -69,18 +74,18 @@ internal class UltraDialPainter {
         if (majorTicks > 0) {
             val minorCount = majorTicks * minorPerMajor.coerceAtLeast(1)
             label.textSize = radius * .115f
-            label.color = Color.argb(190, 255, 255, 255)
+            label.color = fg(190)
             for (index in 0..minorCount) {
                 val major = index % minorPerMajor.coerceAtLeast(1) == 0
                 val angle = Math.toRadians(UltraGauge.angle(index.toFloat() / minorCount).toDouble())
                 val outer = radius * .90f
                 val inner = radius * (if (major) .78f else .84f)
                 tick.strokeWidth = radius * (if (major) .022f else .012f)
-                tick.color = Color.argb(if (major) 200 else 110, 255, 255, 255)
+                tick.color = fg(if (major) 200 else 110)
                 val c = cos(angle).toFloat(); val s = sin(angle).toFloat()
                 canvas.drawLine(cx + c * inner, cy + s * inner, cx + c * outer, cy + s * outer, tick)
                 if (major && labels != null) {
-                    val text = labels.getOrNull(index / minorPerMajor.coerceAtLeast(1)) ?: continue
+                    val text = labels.getOrNull(index / minorPerMajor.coerceAtLeast(1))?.takeIf { it.isNotEmpty() } ?: continue
                     val at = radius * .64f
                     canvas.drawText(text, cx + c * at, cy + s * at - (label.ascent() + label.descent()) / 2f, label)
                 }
@@ -96,7 +101,7 @@ internal class UltraDialPainter {
         needle.color = UltraGauge.withAlpha(color, 70)
         canvas.drawLine(cx + c * inner, cy + s * inner, cx + c * outer, cy + s * outer, needle)
         needle.strokeWidth = radius * .03f
-        needle.color = Color.WHITE
+        needle.color = foreground
         canvas.drawLine(cx + c * inner, cy + s * inner, cx + c * outer, cy + s * outer, needle)
     }
 
@@ -112,7 +117,7 @@ internal class UltraDialPainter {
             val on = index < lit
             // Lit segments brighten towards the value, like a light bar filling up.
             value.color = if (on) UltraGauge.withAlpha(color, 120 + 135 * (index + 1) / lit.coerceAtLeast(1))
-                else Color.argb(34, 255, 255, 255)
+                else fg(34)
             canvas.drawArc(oval, UltraGauge.START_DEGREES + index * step + gap / 2f, step - gap, false, value)
         }
         value.strokeCap = Paint.Cap.ROUND

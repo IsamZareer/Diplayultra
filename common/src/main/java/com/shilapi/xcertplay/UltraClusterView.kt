@@ -388,6 +388,7 @@ internal class UltraClusterView(
         const val STALE_VEHICLE_MILLIS = 3_000L
         private const val DASH = "—"
         private const val KMH = "km/h"
-        private val speedLabels = UltraGauge.speedLabels().map { it.toString() }
+        // Every major tick (20 km/h) but only every other one labelled, so the numbers do not crowd the dial.
+        private val speedLabels = UltraGauge.speedLabels().map { if (it % 40 == 0) it.toString() else "" }
     }
 }

@@ -170,7 +170,7 @@ internal class UltraPanelView(context: Context) : View(context) {
     private fun drawBattery(canvas: Canvas, cx: Float, cy: Float, radius: Float, accent: Int) {
         val level = UltraGauge.batteryLevel(batteryPercent)
         dial.draw(canvas, cx, cy, radius, batteryNeedle, UltraGauge.batteryColor(level, accent), style,
-            majorTicks = 4, minorPerMajor = 1, labels = null)
+            majorTicks = 4, minorPerMajor = 1, labels = null, foreground = primary)
         val format = integerFormat!!
         val size = radius * (if (style == UltraSettings.Style.MINIMAL) .62f else .46f)
         numbers.textSize = size; numbers.color = primary
