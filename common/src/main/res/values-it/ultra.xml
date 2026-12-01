@@ -5,7 +5,7 @@
     <string name="settings_ultra_title">Indicatori stile Ultra (sperimentale)</string>
     <string name="settings_ultra_description">La versione di DiPlay di un cruscotto stile Ultra: indicatori animati attorno alla mappa CarPlay sul cruscotto e un pannello coordinato accanto a CarPlay. Non è CarPlay Ultra di Apple. I valori vengono letti tramite ADB, mostrano — quando non disponibili e non sostituiscono mai le spie di avviso dell’auto.</string>
     <string name="settings_ultra_side_panel">Pannello laterale stile Ultra</string>
-    <string name="settings_ultra_side_panel_description">Il pannello laterale accanto a CarPlay mostra un orologio, un indicatore della batteria con autonomia, gli pneumatici e il brano in riproduzione nello stile qui sotto. Attiva prima il pannello laterale in Schermo.</string>
+    <string name="settings_ultra_side_panel_description">Il pannello laterale accanto a CarPlay mostra un orologio, un indicatore della batteria con autonomia, gli pneumatici e il brano in riproduzione nello stile qui sotto. Attiva prima il pannello laterale accanto a CarPlay in Avanzate.</string>
     <string name="settings_ultra_style">Stile indicatori</string>
     <string name="settings_ultra_style_classic">Classico</string>
     <string name="settings_ultra_style_sport">Sport</string>

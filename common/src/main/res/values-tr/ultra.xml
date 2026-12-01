@@ -5,7 +5,7 @@
     <string name="settings_ultra_title">Ultra tarzı göstergeler (deneysel)</string>
     <string name="settings_ultra_description">DiPlay\'in kendi Ultra tarzı gösterge paneli yorumu: gösterge panelindeki CarPlay haritasının çevresinde animasyonlu göstergeler ve CarPlay\'in yanında uyumlu bir panel. Bu, Apple\'ın CarPlay Ultra\'sı değildir. Değerler ADB üzerinden okunur, alınamadığında — gösterir ve aracın uyarı ışıklarının yerini asla almaz.</string>
     <string name="settings_ultra_side_panel">Ultra tarzı yan panel</string>
-    <string name="settings_ultra_side_panel_description">CarPlay\'in yanındaki yan panel; saati, menzilli batarya göstergesini, lastikleri ve çalan şarkıyı aşağıdaki stilde gösterir. Önce Ekran bölümünden yan paneli açın.</string>
+    <string name="settings_ultra_side_panel_description">CarPlay\'in yanındaki yan panel; saati, menzilli batarya göstergesini, lastikleri ve çalan şarkıyı aşağıdaki stilde gösterir. Önce Gelişmiş bölümünden CarPlay\'in yanındaki yan paneli açın.</string>
     <string name="settings_ultra_style">Gösterge stili</string>
     <string name="settings_ultra_style_classic">Klasik</string>
     <string name="settings_ultra_style_sport">Spor</string>

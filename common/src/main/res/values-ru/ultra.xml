@@ -5,7 +5,7 @@
     <string name="settings_ultra_title">Шкалы в стиле Ultra (экспериментально)</string>
     <string name="settings_ultra_description">Собственная версия DiPlay приборной панели в стиле Ultra: анимированные шкалы вокруг карты CarPlay на приборной панели и такая же панель рядом с CarPlay. Это не CarPlay Ultra от Apple. Значения читаются через ADB, при отсутствии показывается —, и они никогда не заменяют предупреждающие индикаторы автомобиля.</string>
     <string name="settings_ultra_side_panel">Боковая панель в стиле Ultra</string>
-    <string name="settings_ultra_side_panel_description">Боковая панель рядом с CarPlay показывает часы, шкалу батареи с запасом хода, шины и текущую песню в выбранном ниже стиле. Сначала включите боковую панель в разделе Экран.</string>
+    <string name="settings_ultra_side_panel_description">Боковая панель рядом с CarPlay показывает часы, шкалу батареи с запасом хода, шины и текущую песню в выбранном ниже стиле. Сначала включите боковую панель рядом с CarPlay в разделе Дополнительно.</string>
     <string name="settings_ultra_style">Стиль шкал</string>
     <string name="settings_ultra_style_classic">Классический</string>
     <string name="settings_ultra_style_sport">Спортивный</string>

@@ -5,7 +5,7 @@
     <string name="settings_ultra_title">Ultra-style gauges (experimental)</string>
     <string name="settings_ultra_description">DiPlay\'s own take on an Ultra-style dashboard: animated gauges around the CarPlay map on the cluster, and a matching panel next to CarPlay. This is not Apple\'s CarPlay Ultra. Values are read through ADB, show — when unavailable, and never replace the car\'s warning lights.</string>
     <string name="settings_ultra_side_panel">Ultra-style side panel</string>
-    <string name="settings_ultra_side_panel_description">The side panel next to CarPlay shows a clock, a battery gauge with range, the tyres and the current song in the style below. Turn on the side panel in Display first.</string>
+    <string name="settings_ultra_side_panel_description">The side panel next to CarPlay shows a clock, a battery gauge with range, the tyres and the current song in the style below. Turn on Side panel next to CarPlay (Advanced) first.</string>
     <string name="settings_ultra_style">Gauge style</string>
     <string name="settings_ultra_style_classic">Classic</string>
     <string name="settings_ultra_style_sport">Sport</string>

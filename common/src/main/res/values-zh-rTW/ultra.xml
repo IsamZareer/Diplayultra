@@ -5,7 +5,7 @@
     <string name="settings_ultra_title">Ultra 風格儀表（實驗性）</string>
     <string name="settings_ultra_description">DiPlay 自製的 Ultra 風格儀表：在儀表板的 CarPlay 地圖周圍顯示動態儀表，並在 CarPlay 旁顯示風格一致的面板。這不是 Apple 的 CarPlay Ultra。數值透過 ADB 讀取，無法取得時顯示 —，且絕不取代車輛的警示燈。</string>
     <string name="settings_ultra_side_panel">Ultra 風格側邊面板</string>
-    <string name="settings_ultra_side_panel_description">CarPlay 旁的側邊面板以下方樣式顯示時鐘、含續航里程的電量儀表、輪胎和目前歌曲。請先在「顯示」中開啟側邊面板。</string>
+    <string name="settings_ultra_side_panel_description">CarPlay 旁的側邊面板以下方樣式顯示時鐘、含續航里程的電量儀表、輪胎和目前歌曲。請先在「進階」中開啟「CarPlay 旁的側邊面板」。</string>
     <string name="settings_ultra_style">儀表樣式</string>
     <string name="settings_ultra_style_classic">經典</string>
     <string name="settings_ultra_style_sport">運動</string>

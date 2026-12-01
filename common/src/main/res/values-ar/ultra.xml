@@ -5,7 +5,7 @@
     <string name="settings_ultra_title">عدادات بنمط Ultra (تجريبي)</string>
     <string name="settings_ultra_description">رؤية DiPlay الخاصة للوحة عدادات بنمط Ultra: عدادات متحركة حول خريطة CarPlay على لوحة العدادات، ولوحة مطابقة بجوار CarPlay. هذا ليس CarPlay Ultra من Apple. تُقرأ القيم عبر ADB، وتظهر — عند عدم توفرها، ولا تحل أبدًا محل مصابيح التحذير في السيارة.</string>
     <string name="settings_ultra_side_panel">لوحة جانبية بنمط Ultra</string>
-    <string name="settings_ultra_side_panel_description">تعرض اللوحة الجانبية بجوار CarPlay ساعة وعداد بطارية مع المدى والإطارات والأغنية الحالية بالنمط أدناه. شغّل اللوحة الجانبية من الشاشة أولًا.</string>
+    <string name="settings_ultra_side_panel_description">تعرض اللوحة الجانبية بجوار CarPlay ساعة وعداد بطارية مع المدى والإطارات والأغنية الحالية بالنمط أدناه. شغّل اللوحة الجانبية بجوار CarPlay من متقدم أولًا.</string>
     <string name="settings_ultra_style">نمط العدادات</string>
     <string name="settings_ultra_style_classic">كلاسيكي</string>
     <string name="settings_ultra_style_sport">رياضي</string>

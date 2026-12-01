@@ -5,7 +5,7 @@
     <string name="settings_ultra_title">Đồng hồ kiểu Ultra (thử nghiệm)</string>
     <string name="settings_ultra_description">Phiên bản riêng của DiPlay cho cụm đồng hồ kiểu Ultra: đồng hồ chuyển động quanh bản đồ CarPlay trên cụm đồng hồ và một bảng đồng bộ bên cạnh CarPlay. Đây không phải CarPlay Ultra của Apple. Giá trị được đọc qua ADB, hiển thị — khi không có và không bao giờ thay thế đèn cảnh báo của xe.</string>
     <string name="settings_ultra_side_panel">Bảng bên kiểu Ultra</string>
-    <string name="settings_ultra_side_panel_description">Bảng bên cạnh CarPlay hiển thị đồng hồ, đồng hồ pin kèm quãng đường còn lại, lốp xe và bài hát đang phát theo kiểu bên dưới. Hãy bật bảng bên trong Hiển thị trước.</string>
+    <string name="settings_ultra_side_panel_description">Bảng bên cạnh CarPlay hiển thị đồng hồ, đồng hồ pin kèm quãng đường còn lại, lốp xe và bài hát đang phát theo kiểu bên dưới. Hãy bật bảng bên cạnh CarPlay trong Nâng cao trước.</string>
     <string name="settings_ultra_style">Kiểu đồng hồ</string>
     <string name="settings_ultra_style_classic">Cổ điển</string>
     <string name="settings_ultra_style_sport">Thể thao</string>

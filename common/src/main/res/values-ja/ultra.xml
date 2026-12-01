@@ -5,7 +5,7 @@
     <string name="settings_ultra_title">Ultraスタイルのメーター（実験的機能）</string>
     <string name="settings_ultra_description">DiPlay独自のUltraスタイルのメーター表示です。メーターのCarPlay地図の周りにアニメーション付きのゲージを表示し、CarPlayの横にも同じデザインのパネルを表示します。これはAppleのCarPlay Ultraではありません。値はADB経由で読み取り、取得できない場合は—と表示されます。車両の警告灯の代わりにはなりません。</string>
     <string name="settings_ultra_side_panel">Ultraスタイルのサイドパネル</string>
-    <string name="settings_ultra_side_panel_description">CarPlay横のサイドパネルに、時計、航続距離付きのバッテリーゲージ、タイヤ、再生中の曲を下のスタイルで表示します。先に「画面表示」でサイドパネルをオンにしてください。</string>
+    <string name="settings_ultra_side_panel_description">CarPlay横のサイドパネルに、時計、航続距離付きのバッテリーゲージ、タイヤ、再生中の曲を下のスタイルで表示します。先に「詳細設定」で「CarPlay横のサイドパネル」をオンにしてください。</string>
     <string name="settings_ultra_style">メーターのスタイル</string>
     <string name="settings_ultra_style_classic">クラシック</string>
     <string name="settings_ultra_style_sport">スポーツ</string>

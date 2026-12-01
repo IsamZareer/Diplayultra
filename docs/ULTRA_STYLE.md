@@ -7,7 +7,7 @@ DiPlay can make a BYD look and behave much like a car with CarPlay Ultra: CarPla
 ## Turning it on
 
 1. **Cluster:** Settings → Advanced → *CarPlay map on dashboard (experimental)* on, then **View · Ultra (experimental)**. It switches instantly and does not reconnect CarPlay.
-2. **Centre screen:** Settings → Display → *Side panel next to CarPlay (experimental)* on, then Settings → Advanced → *Ultra-style gauges (experimental)* → **Ultra-style side panel**.
+2. **Centre screen:** Settings → Advanced → Display (experimental) → *Side panel next to CarPlay (experimental)* on, then Settings → Advanced → *Ultra-style gauges (experimental)* → **Ultra-style side panel**.
 3. **Look:** in the same Ultra card, pick a **Gauge style** (Classic, Sport, Minimal) and an **Accent colour** (Album artwork, Blue, Teal, Amber, Red, Violet, White). Both apply to the cluster and the side panel at once.
 
 ## On the cluster
