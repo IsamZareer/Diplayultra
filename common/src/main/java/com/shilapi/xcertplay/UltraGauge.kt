@@ -11,18 +11,20 @@ import kotlin.math.roundToInt
  * Ultra side panel ([UltraPanelView]). Pure functions, so the behaviour is testable without drawing.
  *
  * Angles use Android's canvas convention: 0° points right (3 o'clock) and angles grow clockwise. A dial
- * starts at the lower left ([START_DEGREES]) and sweeps [SWEEP_DEGREES] clockwise over the top.
+ * starts at half past seven ([START_DEGREES]) and sweeps [SWEEP_DEGREES] clockwise over the top to half
+ * past four; the gap at the bottom holds the dial's info band (range, battery).
  */
 internal object UltraGauge {
-    const val START_DEGREES = 150f
-    const val SWEEP_DEGREES = 240f
+    const val START_DEGREES = 135f
+    const val SWEEP_DEGREES = 270f
 
-    /** Speed scale of the dial in km/h. Faster readings pin the needle at the end of the scale. */
-    const val SPEED_MAX_KMH = 240
+    /** Speed scale of the dial in km/h. Faster readings fill the whole scale. */
+    const val SPEED_MAX_KMH = 220
 
-    /** Labelled speed ticks every 20 km/h, minor ticks every 10 km/h. */
+    /** Labelled speed ticks every 20 km/h, medium ticks every 10 km/h, fine ticks every 2 km/h. */
     const val SPEED_MAJOR_STEP = 20
     const val SPEED_MINOR_STEP = 10
+    const val SPEED_FINE_STEP = 2
 
     /** Battery at or below this level is drawn as low (amber), and as critical (red) at [CRITICAL_PERCENT]. */
     const val LOW_PERCENT = 20.0
@@ -92,7 +94,7 @@ internal object UltraGauge {
         return (fraction.coerceIn(0f, 1f) * segments).roundToInt().coerceIn(1, segments)
     }
 
-    /** Speed values that carry a label on the Classic dial: 0, 20, … [SPEED_MAX_KMH]. */
+    /** Speed values that carry a label on the dial: 0, 20, … [SPEED_MAX_KMH]. */
     fun speedLabels(): List<Int> = (0..SPEED_MAX_KMH step SPEED_MAJOR_STEP).toList()
 
     /**

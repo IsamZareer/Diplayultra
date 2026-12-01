@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_cluster_ultra">Ultra (expérimental)</string>
-    <string name="settings_cluster_ultra_description">Ultra conserve la carte CarPlay en direct et son guidage pas à pas, et DiPlay dessine ses propres jauges de vitesse et de batterie sur les côtés. Choisissez le style et la couleur dans Avancé → Jauges style Ultra.</string>
+    <string name="settings_cluster_ultra_description">Affiche les cadrans ronds de vitesse et de batterie de DiPlay, avec au centre la carte CarPlay en direct, les pneus ou le morceau en cours. Choisissez l’apparence et le centre dans Avancé → Jauges style Ultra.</string>
     <string name="settings_ultra_title">Jauges style Ultra (expérimental)</string>
     <string name="settings_ultra_description">La version de DiPlay d’un tableau de bord style Ultra : des jauges animées autour de la carte CarPlay sur le tableau de bord et un panneau assorti à côté de CarPlay. Ce n’est pas CarPlay Ultra d’Apple. Les valeurs sont lues via ADB, affichent — lorsqu’elles sont indisponibles et ne remplacent jamais les voyants d’alerte de la voiture.</string>
     <string name="settings_ultra_side_panel">Panneau latéral style Ultra</string>
@@ -23,4 +23,12 @@
     <string name="settings_ultra_fit_visible">Ajuster les jauges entre les bandeaux natifs</string>
     <string name="settings_ultra_fit_visible_description">Pour les tableaux de bord avec des bandeaux d’informations en haut et en bas. Partagé avec le lecteur. S’applique immédiatement.</string>
     <string name="settings_ultra_where">Pour afficher les jauges sur le tableau de bord, activez la carte du tableau de bord et choisissez Affichage · Ultra.</string>
+    <string name="settings_ultra_center">Centre</string>
+    <string name="settings_ultra_center_map">Carte</string>
+    <string name="settings_ultra_center_tyres">Pneus</string>
+    <string name="settings_ultra_center_music">En cours de lecture</string>
+    <string name="ultra_gear_park">Parking</string>
+    <string name="ultra_gear_reverse">Marche arrière</string>
+    <string name="ultra_gear_neutral">Point mort</string>
+    <string name="ultra_gear_drive">Conduite</string>
 </resources>

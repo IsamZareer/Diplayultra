@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_cluster_ultra">Ultra (experimental)</string>
-    <string name="settings_cluster_ultra_description">Ultra keeps the live CarPlay map and its turn-by-turn guidance, and DiPlay draws its own speed and battery gauges at the sides. Choose the gauge style and colour in Advanced → Ultra-style gauges.</string>
+    <string name="settings_cluster_ultra_description">Shows DiPlay\'s own round speed and battery dials, with the live CarPlay map, the tyres or the current song between them. Choose the look and the centre in Advanced → Ultra-style gauges.</string>
     <string name="settings_ultra_title">Ultra-style gauges (experimental)</string>
     <string name="settings_ultra_description">DiPlay\'s own take on an Ultra-style dashboard: animated gauges around the CarPlay map on the cluster, and a matching panel next to CarPlay. This is not Apple\'s CarPlay Ultra. Values are read through ADB, show — when unavailable, and never replace the car\'s warning lights.</string>
     <string name="settings_ultra_side_panel">Ultra-style side panel</string>
@@ -23,4 +23,12 @@
     <string name="settings_ultra_fit_visible">Fit gauges between native strips</string>
     <string name="settings_ultra_fit_visible_description">For clusters with vehicle strips at the top and bottom. Shared with the player. Applies immediately.</string>
     <string name="settings_ultra_where">To show the gauges on the instrument cluster, turn on the dashboard map and choose View · Ultra.</string>
+    <string name="settings_ultra_center">Centre</string>
+    <string name="settings_ultra_center_map">Map</string>
+    <string name="settings_ultra_center_tyres">Tyres</string>
+    <string name="settings_ultra_center_music">Now playing</string>
+    <string name="ultra_gear_park">Park</string>
+    <string name="ultra_gear_reverse">Reverse</string>
+    <string name="ultra_gear_neutral">Neutral</string>
+    <string name="ultra_gear_drive">Drive</string>
 </resources>

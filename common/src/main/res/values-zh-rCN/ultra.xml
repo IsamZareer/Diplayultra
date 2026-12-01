@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_cluster_ultra">Ultra（实验性）</string>
-    <string name="settings_cluster_ultra_description">Ultra 保留实时 CarPlay 地图及逐向导航，DiPlay 在两侧绘制自己的车速和电量仪表。请在“高级 → Ultra 风格仪表”中选择仪表样式和颜色。</string>
+    <string name="settings_cluster_ultra_description">显示 DiPlay 自己的圆形车速和电量仪表，中间显示实时 CarPlay 地图、轮胎或当前歌曲。请在“高级 → Ultra 风格仪表”中选择外观和中间内容。</string>
     <string name="settings_ultra_title">Ultra 风格仪表（实验性）</string>
     <string name="settings_ultra_description">DiPlay 自制的 Ultra 风格仪表：在仪表盘的 CarPlay 地图周围显示动态仪表，并在 CarPlay 旁显示风格一致的面板。这不是 Apple 的 CarPlay Ultra。数值通过 ADB 读取，无法获取时显示 —，且绝不替代车辆的警告灯。</string>
     <string name="settings_ultra_side_panel">Ultra 风格侧边面板</string>
@@ -23,4 +23,12 @@
     <string name="settings_ultra_fit_visible">将仪表置于原厂信息条之间</string>
     <string name="settings_ultra_fit_visible_description">适用于上下带有车辆信息条的仪表盘。与播放器共用。立即生效。</string>
     <string name="settings_ultra_where">如需在仪表盘上显示仪表，请打开仪表盘地图并选择“视图 · Ultra”。</string>
+    <string name="settings_ultra_center">中间</string>
+    <string name="settings_ultra_center_map">地图</string>
+    <string name="settings_ultra_center_tyres">轮胎</string>
+    <string name="settings_ultra_center_music">正在播放</string>
+    <string name="ultra_gear_park">驻车</string>
+    <string name="ultra_gear_reverse">倒车</string>
+    <string name="ultra_gear_neutral">空挡</string>
+    <string name="ultra_gear_drive">前进</string>
 </resources>

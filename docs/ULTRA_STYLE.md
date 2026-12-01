@@ -12,30 +12,30 @@ DiPlay can make a BYD look and behave much like a car with CarPlay Ultra: CarPla
 
 ## On the cluster
 
-The map stays live in the middle, with its turn-by-turn guidance and turn card. DiPlay draws over the same region as the map (the saved dashboard shape, including DiLink 3's half-screen):
+The layout follows the CarPlay Ultra instrument cluster: two large round dials on black, and the map, the tyres or the current song between them. DiPlay draws it over the same region as the dashboard map (the saved dashboard shape, including DiLink 3's half-screen).
 
 | Where | What |
 | --- | --- |
-| Left | Speed dial (0–240 km/h) with the speed in the middle and a P R N D gear strip below |
-| Right | Battery dial with the percentage and electric range; a large clock when *Show gear, battery and range* is off |
-| Top | Clock |
-| Bottom | The current song: cover, title, artist and progress |
+| Left dial | Speed, 0–220 km/h, numbers every 20. The electric range sits in the band at the bottom of the dial, and the battery level is the white arc outside it, like a fuel gauge. |
+| Right dial | Battery charge on a 0–10 (× 10%) scale with the low end in red, the gear (P, R, N, D and its name) in the middle and the percentage in the bottom band. With *Show gear, battery and range* off it shows the time. |
+| Centre | **Map**: the live CarPlay map through a rounded window (everything else is black). **Tyres**: the four pressures in bar around a car seen from above. **Now playing**: cover, title and artist. Choose it with *Centre*. |
+| Top | The time |
 
-- **Ignition sweep:** when the gauges come into view, both needles sweep to the end of the scale and back, as a car's dials do at start-up.
-- **Needles** follow the readings with damping instead of jumping. Frames run only while a needle moves; a still dashboard redraws once a second while music plays, or once a minute.
-- **Low battery:** the battery dial turns amber at 20% and red at 10%. This is a reading, not a warning: the car's own warning still decides.
-- **Album artwork accent:** the accent takes the cover's main colour, brightened so it reads on a dark cluster. A grey, black or white cover keeps the default blue.
-- **Native strips:** *Fit gauges between native strips* keeps the gauges inside the area that clusters with top and bottom vehicle strips leave visible. The player uses the same setting.
-- The sides are darkened behind the dials so they read over any map; the middle of the map stays clear.
+- **Dial look:** each dial has a fine scale (ticks every 2 km/h), a band that fills the scale up to the value, and a black centre with an accent ring lit up to the value. Where the band's edge crosses a number, the number is drawn in two tones.
+- **Gauge styles:** *Classic* fills with a silver band on a face tinted with the accent (dark green with the default teal). *Sport* fills with orange on graphite. *Minimal* has no band, only the accent ring.
+- **Accent colour:** teal by default. *Album artwork* takes the cover's main colour, brightened so it reads on a dark cluster; a grey, black or white cover keeps teal.
+- **Ignition sweep:** when the gauges come into view, both dials fill to the end of their scale and empty again, as a car's dials do at start-up. After that they follow the readings with damping instead of jumping. Frames run only while a dial moves.
+- **Native strips:** *Fit gauges between native strips* keeps the dials inside the area that clusters with top and bottom vehicle strips leave visible. The player uses the same setting.
 - In Ultra the separate dashboard speedometer and music card are hidden, so the cluster never shows two speedometers. They come back when you choose Map again.
+- No Aston Martin or other carmaker branding is drawn.
 
 ### Readings
 
-Speed (four times a second), gear (once a second) and battery and range (every ten seconds) come from the same read-only readers as the player, over DiPlay's existing local ADB access. A reading older than 2 s (speed) or 3 s (gear, battery) shows **—**. The readers run only while the gauges are visible.
+Speed (four times a second), gear (once a second) and battery and range (every ten seconds) come from the same read-only readers as the player, over DiPlay's existing local ADB access; tyres (every ten seconds) from the same reader as the side panel, only while the Tyres centre shows. A reading older than 2 s (speed) or 3 s (gear, battery) shows **—**. The readers run only while the gauges are visible.
 
 ## On the centre screen
 
-With the Ultra side panel on, the panel next to CarPlay shows a clock, a battery dial with the range, the four tyres around a top view of the car (pressure in kPa and, where the car reports it, temperature), and the current song with its progress. On a landscape screen the blocks are stacked; in the band at the bottom of a portrait screen they sit side by side. It follows the app's day and night appearance.
+With the Ultra side panel on, the panel next to CarPlay shows a clock, the battery dial in the same style as the cluster (range in its bottom band), the four tyre pressures in bar around the car, and the current song with its progress. On a landscape screen the blocks are stacked; in the band at the bottom of a portrait screen they sit side by side. It follows the app's day and night appearance.
 
 Battery and range come from the battery reading DiPlay already sends to the iPhone when that is on; otherwise the panel reads them itself while it is open. Tyres come from the same reader as the classic panel.
 
@@ -46,13 +46,14 @@ Battery and range come from the battery reading DiPlay already sends to the iPho
 | `shared/.../airplay/UltraSettings.kt` | Settings; Ultra and the player are two choices of one cluster *View* |
 | `common/.../UltraGauge.kt` | Dial geometry, needle damping, sweep timing, battery levels, accent colours |
 | `common/.../UltraDialPainter.kt` | Draws a dial in the Classic, Sport or Minimal style |
+| `common/.../UltraCarPainter.kt` | The car seen from above and the tyre pressures |
 | `common/.../UltraClusterView.kt` | The cluster gauges |
 | `common/.../UltraPanelView.kt` | The side panel layout |
 | `common/.../ClusterDashboardView.kt` | Shows the gauges over the map when Ultra is selected |
 
 ## Validation
 
-`UltraGaugeTest` covers the geometry, damping, sweep and colours. `UltraClusterTest` covers the settings choice, map/player/Ultra switching, legacy half-width bounds, reader start/stop and stale values, the sweep, hiding the separate speedometer and music card, and renders every style (PNG captures in `common/build/ultra-captures`).
+`UltraGaugeTest` covers the geometry, damping, sweep and colours. `UltraClusterTest` covers the settings choice, map/player/Ultra switching, legacy half-width bounds, reader start/stop and stale values, the sweep, hiding the separate speedometer and music card, and renders every style and centre (PNG captures in `common/build/ultra-captures`).
 
 With the change, the repository's CI command builds all three debug APKs and passes lint. The new tests and the existing cluster, settings, translation and host-activity suites pass. The remaining unit-test failures in a sandbox without IPv6 and audio devices (network listener, call audio and microphone tests, one Home map-panel test) fail the same way on the unchanged upstream commit.
 

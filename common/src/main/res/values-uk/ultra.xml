@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_cluster_ultra">Ultra (експериментально)</string>
-    <string name="settings_cluster_ultra_description">Ultra зберігає живу карту CarPlay і покрокові підказки, а DiPlay малює збоку власні шкали швидкості й батареї. Стиль і колір шкал вибираються в розділі Додатково → Шкали в стилі Ultra.</string>
+    <string name="settings_cluster_ultra_description">Показує круглі шкали швидкості й батареї DiPlay, а між ними — живу карту CarPlay, шини або поточну пісню. Вигляд і центр вибираються в розділі Додатково → Шкали в стилі Ultra.</string>
     <string name="settings_ultra_title">Шкали в стилі Ultra (експериментально)</string>
     <string name="settings_ultra_description">Власна версія DiPlay панелі приладів у стилі Ultra: анімовані шкали навколо карти CarPlay на панелі приладів і така сама панель поруч із CarPlay. Це не CarPlay Ultra від Apple. Значення зчитуються через ADB, за відсутності показується —, і вони ніколи не замінюють попереджувальні індикатори автомобіля.</string>
     <string name="settings_ultra_side_panel">Бічна панель у стилі Ultra</string>
@@ -23,4 +23,12 @@
     <string name="settings_ultra_fit_visible">Розміщувати шкали між штатними смугами</string>
     <string name="settings_ultra_fit_visible_description">Для панелей приладів зі смугами інформації про автомобіль угорі й унизу. Спільне налаштування з плеєром. Застосовується одразу.</string>
     <string name="settings_ultra_where">Щоб показати шкали на панелі приладів, увімкніть карту на панелі приладів і виберіть Вигляд · Ultra.</string>
+    <string name="settings_ultra_center">Центр</string>
+    <string name="settings_ultra_center_map">Карта</string>
+    <string name="settings_ultra_center_tyres">Шини</string>
+    <string name="settings_ultra_center_music">Зараз грає</string>
+    <string name="ultra_gear_park">Паркування</string>
+    <string name="ultra_gear_reverse">Задній хід</string>
+    <string name="ultra_gear_neutral">Нейтраль</string>
+    <string name="ultra_gear_drive">Рух</string>
 </resources>

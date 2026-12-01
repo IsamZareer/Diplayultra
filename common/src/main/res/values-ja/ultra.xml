@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_cluster_ultra">Ultra（実験的機能）</string>
-    <string name="settings_cluster_ultra_description">UltraはCarPlayのライブ地図とターンバイターン案内をそのまま表示し、DiPlayが速度とバッテリーのメーターを左右に描画します。メーターのスタイルと色は「詳細設定 → Ultraスタイルのメーター」で選べます。</string>
+    <string name="settings_cluster_ultra_description">DiPlay独自の丸い速度計とバッテリー計を表示し、その間にCarPlayのライブ地図、タイヤ、または再生中の曲を表示します。外観と中央の表示は「詳細設定 → Ultraスタイルのメーター」で選べます。</string>
     <string name="settings_ultra_title">Ultraスタイルのメーター（実験的機能）</string>
     <string name="settings_ultra_description">DiPlay独自のUltraスタイルのメーター表示です。メーターのCarPlay地図の周りにアニメーション付きのゲージを表示し、CarPlayの横にも同じデザインのパネルを表示します。これはAppleのCarPlay Ultraではありません。値はADB経由で読み取り、取得できない場合は—と表示されます。車両の警告灯の代わりにはなりません。</string>
     <string name="settings_ultra_side_panel">Ultraスタイルのサイドパネル</string>
@@ -23,4 +23,12 @@
     <string name="settings_ultra_fit_visible">純正の帯表示の間にメーターを収める</string>
     <string name="settings_ultra_fit_visible_description">上下に車両情報の帯があるメーター向けです。プレーヤーと共通の設定です。すぐに反映されます。</string>
     <string name="settings_ultra_where">メーターにゲージを表示するには、メーター地図をオンにして「表示 · Ultra」を選んでください。</string>
+    <string name="settings_ultra_center">中央</string>
+    <string name="settings_ultra_center_map">地図</string>
+    <string name="settings_ultra_center_tyres">タイヤ</string>
+    <string name="settings_ultra_center_music">再生中</string>
+    <string name="ultra_gear_park">パーキング</string>
+    <string name="ultra_gear_reverse">リバース</string>
+    <string name="ultra_gear_neutral">ニュートラル</string>
+    <string name="ultra_gear_drive">ドライブ</string>
 </resources>

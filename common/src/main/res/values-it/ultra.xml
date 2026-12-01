@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_cluster_ultra">Ultra (sperimentale)</string>
-    <string name="settings_cluster_ultra_description">Ultra mantiene la mappa CarPlay dal vivo e le indicazioni passo passo, e DiPlay disegna i propri indicatori di velocità e batteria ai lati. Scegli stile e colore in Avanzate → Indicatori stile Ultra.</string>
+    <string name="settings_cluster_ultra_description">Mostra gli indicatori rotondi di velocità e batteria di DiPlay, con al centro la mappa CarPlay dal vivo, gli pneumatici o il brano in riproduzione. Scegli aspetto e centro in Avanzate → Indicatori stile Ultra.</string>
     <string name="settings_ultra_title">Indicatori stile Ultra (sperimentale)</string>
     <string name="settings_ultra_description">La versione di DiPlay di un cruscotto stile Ultra: indicatori animati attorno alla mappa CarPlay sul cruscotto e un pannello coordinato accanto a CarPlay. Non è CarPlay Ultra di Apple. I valori vengono letti tramite ADB, mostrano — quando non disponibili e non sostituiscono mai le spie di avviso dell’auto.</string>
     <string name="settings_ultra_side_panel">Pannello laterale stile Ultra</string>
@@ -23,4 +23,12 @@
     <string name="settings_ultra_fit_visible">Adatta gli indicatori tra le fasce native</string>
     <string name="settings_ultra_fit_visible_description">Per cruscotti con fasce di informazioni del veicolo in alto e in basso. Condiviso con il lettore. Si applica subito.</string>
     <string name="settings_ultra_where">Per mostrare gli indicatori sul cruscotto, attiva la mappa sul cruscotto e scegli Vista · Ultra.</string>
+    <string name="settings_ultra_center">Centro</string>
+    <string name="settings_ultra_center_map">Mappa</string>
+    <string name="settings_ultra_center_tyres">Pneumatici</string>
+    <string name="settings_ultra_center_music">In riproduzione</string>
+    <string name="ultra_gear_park">Parcheggio</string>
+    <string name="ultra_gear_reverse">Retromarcia</string>
+    <string name="ultra_gear_neutral">Folle</string>
+    <string name="ultra_gear_drive">Marcia</string>
 </resources>

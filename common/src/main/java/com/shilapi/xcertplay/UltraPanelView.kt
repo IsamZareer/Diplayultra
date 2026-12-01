@@ -48,6 +48,7 @@ internal class UltraPanelView(context: Context) : View(context) {
     private var lastFrameAt = 0L
 
     private val dial = UltraDialPainter()
+    private val car = UltraCarPainter()
     private val numbers = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
         typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
@@ -57,8 +58,6 @@ internal class UltraPanelView(context: Context) : View(context) {
         typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
     }
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-    private val outline = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-    private val body = RectF()
     private val art = RectF()
     private val artSource = Rect()
     private val artClip = Path()
@@ -168,47 +167,17 @@ internal class UltraPanelView(context: Context) : View(context) {
     }
 
     private fun drawBattery(canvas: Canvas, cx: Float, cy: Float, radius: Float, accent: Int) {
-        val level = UltraGauge.batteryLevel(batteryPercent)
-        dial.draw(canvas, cx, cy, radius, batteryNeedle, UltraGauge.batteryColor(level, accent), style,
-            majorTicks = 4, minorPerMajor = 1, labels = null, foreground = primary)
+        // The dial keeps its own dark face in either theme, like the cluster's.
         val format = integerFormat!!
-        val size = radius * (if (style == UltraSettings.Style.MINIMAL) .62f else .46f)
-        numbers.textSize = size; numbers.color = primary
-        canvas.drawText(batteryPercent?.let { format.format(kotlin.math.round(it)) + "%" } ?: DASH, cx, cy + size * .36f, numbers)
-        text.textSize = radius * .16f; text.color = secondary(200)
-        canvas.drawText(rangeKm?.let { format.format(it) + " km" } ?: DASH, cx, cy + size * .36f + radius * .30f, text)
+        dial.draw(canvas, cx, cy, radius, batteryNeedle, UltraClusterView.BATTERY_SCALE, style, accent)
+        dial.drawValue(canvas, cx, cy, radius, batteryPercent?.let { format.format(kotlin.math.round(it)) + "%" } ?: DASH, null)
+        dial.drawInfo(canvas, cx, cy, radius, UltraDialPainter.InfoIcon.RANGE, rangeKm?.let { format.format(it) + " km" } ?: DASH)
     }
 
-    /** A top view of the car with each tyre's pressure (and temperature) beside its wheel. */
+    /** The car from above with the four pressures, as on the cluster's tyre page. */
     private fun drawTyres(canvas: Canvas, left: Float, top: Float, w: Float, h: Float) {
         val reading = tyres ?: return
-        val carW = minOf(w * .22f, h * .45f)
-        val carH = minOf(h * .92f, carW * 2.1f)
-        val cx = left + w / 2f
-        val cy = top + h / 2f
-        body.set(cx - carW / 2f, cy - carH / 2f, cx + carW / 2f, cy + carH / 2f)
-        outline.strokeWidth = maxOf(2f, carW * .04f); outline.color = secondary(120)
-        canvas.drawRoundRect(body, carW * .38f, carW * .38f, outline)
-        fill.shader = null
-        val format = integerFormat!!
-        val valueSize = minOf(h * .16f, w * .085f)
-        for (tyre in 0 until 4) {
-            val front = tyre < 2
-            val leftSide = tyre % 2 == 0
-            val wheelY = if (front) body.top + carH * .22f else body.bottom - carH * .22f
-            val wheelX = if (leftSide) body.left else body.right
-            fill.color = secondary(160)
-            canvas.drawRoundRect(wheelX - carW * .09f, wheelY - carH * .09f, wheelX + carW * .09f, wheelY + carH * .09f,
-                carW * .05f, carW * .05f, fill)
-            val x = if (leftSide) body.left - carW * .25f else body.right + carW * .25f
-            text.textAlign = if (leftSide) Paint.Align.RIGHT else Paint.Align.LEFT
-            text.textSize = valueSize; text.color = primary
-            canvas.drawText(reading.pressureKpa.getOrNull(tyre)?.let { format.format(it) } ?: DASH, x, wheelY, text)
-            text.textSize = valueSize * .55f; text.color = secondary(170)
-            val temperature = reading.temperatureC.getOrNull(tyre)?.let { "kPa · ${format.format(it)} °C" } ?: "kPa"
-            canvas.drawText(temperature, x, wheelY + valueSize * .80f, text)
-        }
-        text.textAlign = Paint.Align.CENTER
+        car.drawTyres(canvas, left + w / 2f, top + h / 2f, minOf(h, w * 1.1f), reading, primary)
     }
 
     private fun drawSong(canvas: Canvas, left: Float, top: Float, w: Float, h: Float, accent: Int, now: Long) {

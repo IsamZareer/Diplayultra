@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_cluster_ultra">Ultra (экспериментально)</string>
-    <string name="settings_cluster_ultra_description">Ultra сохраняет живую карту CarPlay и пошаговые подсказки, а DiPlay рисует по бокам собственные шкалы скорости и батареи. Стиль и цвет шкал выбираются в разделе Дополнительно → Шкалы в стиле Ultra.</string>
+    <string name="settings_cluster_ultra_description">Показывает круглые шкалы скорости и батареи DiPlay, а между ними — живую карту CarPlay, шины или текущую песню. Внешний вид и центр выбираются в разделе Дополнительно → Шкалы в стиле Ultra.</string>
     <string name="settings_ultra_title">Шкалы в стиле Ultra (экспериментально)</string>
     <string name="settings_ultra_description">Собственная версия DiPlay приборной панели в стиле Ultra: анимированные шкалы вокруг карты CarPlay на приборной панели и такая же панель рядом с CarPlay. Это не CarPlay Ultra от Apple. Значения читаются через ADB, при отсутствии показывается —, и они никогда не заменяют предупреждающие индикаторы автомобиля.</string>
     <string name="settings_ultra_side_panel">Боковая панель в стиле Ultra</string>
@@ -23,4 +23,12 @@
     <string name="settings_ultra_fit_visible">Размещать шкалы между штатными полосами</string>
     <string name="settings_ultra_fit_visible_description">Для приборных панелей с полосами информации об автомобиле сверху и снизу. Общая настройка с плеером. Применяется сразу.</string>
     <string name="settings_ultra_where">Чтобы показать шкалы на приборной панели, включите карту на приборной панели и выберите Вид · Ultra.</string>
+    <string name="settings_ultra_center">Центр</string>
+    <string name="settings_ultra_center_map">Карта</string>
+    <string name="settings_ultra_center_tyres">Шины</string>
+    <string name="settings_ultra_center_music">Сейчас играет</string>
+    <string name="ultra_gear_park">Парковка</string>
+    <string name="ultra_gear_reverse">Задний ход</string>
+    <string name="ultra_gear_neutral">Нейтраль</string>
+    <string name="ultra_gear_drive">Движение</string>
 </resources>

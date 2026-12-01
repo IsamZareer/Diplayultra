@@ -12,13 +12,21 @@ import android.content.Context
  * Ultra and the player are two choices of one "View" setting; selecting one clears the other.
  */
 object UltraSettings {
+    /**
+     * Classic: a silver band fills each dial up to its value, on a face tinted with the accent.
+     * Sport: an orange band on a graphite face. Minimal: no band, only the accent ring.
+     */
     enum class Style { CLASSIC, SPORT, MINIMAL }
+
+    /** What sits between the two dials on the cluster. */
+    enum class Center { MAP, TYRES, MUSIC }
 
     /** Fixed accents, plus [ALBUM], which follows the current album artwork. */
     enum class Accent(val rgb: Int) {
-        ALBUM(0xFF3D9BFF.toInt()),
+        // Falls back to teal for a cover without a usable colour.
+        ALBUM(0xFF1ECFA4.toInt()),
         BLUE(0xFF3D9BFF.toInt()),
-        TEAL(0xFF2ED3C6.toInt()),
+        TEAL(0xFF1ECFA4.toInt()),
         AMBER(0xFFFFB02E.toInt()),
         RED(0xFFFF4D4D.toInt()),
         VIOLET(0xFFA07CFF.toInt()),
@@ -31,6 +39,7 @@ object UltraSettings {
     private const val ACCENT = "cluster_player_ultra_accent"
     private const val VEHICLE = "cluster_player_ultra_vehicle"
     private const val SIDE_PANEL = "cluster_player_ultra_side_panel"
+    private const val CENTER = "cluster_player_ultra_center"
     private const val PLAYER_MODE = "cluster_player_enabled"
     private const val CLUSTER_MAP = "cluster_map_enabled"
 
@@ -46,7 +55,10 @@ object UltraSettings {
         Style.entries.firstOrNull { it.name == prefs(context).getString(STYLE, null) } ?: Style.CLASSIC
 
     fun accent(context: Context): Accent =
-        Accent.entries.firstOrNull { it.name == prefs(context).getString(ACCENT, null) } ?: Accent.ALBUM
+        Accent.entries.firstOrNull { it.name == prefs(context).getString(ACCENT, null) } ?: Accent.TEAL
+
+    fun center(context: Context): Center =
+        Center.entries.firstOrNull { it.name == prefs(context).getString(CENTER, null) } ?: Center.MAP
 
     /** Gear, battery and range around the dials. Speed is always shown in Ultra. */
     fun vehicle(context: Context): Boolean = prefs(context).getBoolean(VEHICLE, true)
@@ -77,6 +89,7 @@ object UltraSettings {
 
     fun saveStyle(context: Context, style: Style) { prefs(context).edit().putString(STYLE, style.name).apply() }
     fun saveAccent(context: Context, accent: Accent) { prefs(context).edit().putString(ACCENT, accent.name).apply() }
+    fun saveCenter(context: Context, center: Center) { prefs(context).edit().putString(CENTER, center.name).apply() }
     fun saveVehicle(context: Context, show: Boolean) { prefs(context).edit().putBoolean(VEHICLE, show).apply() }
     fun saveSidePanel(context: Context, ultra: Boolean) { prefs(context).edit().putBoolean(SIDE_PANEL, ultra).apply() }
 

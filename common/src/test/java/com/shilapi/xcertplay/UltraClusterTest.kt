@@ -44,7 +44,8 @@ class UltraClusterTest {
     @Test fun ultraAndPlayerAreOneChoiceAndNeedTheDashboardMap() {
         assertEquals(UltraSettings.VIEW_MAP, UltraSettings.view(context))
         assertEquals(UltraSettings.Style.CLASSIC, UltraSettings.style(context))
-        assertEquals(UltraSettings.Accent.ALBUM, UltraSettings.accent(context))
+        assertEquals(UltraSettings.Accent.TEAL, UltraSettings.accent(context))
+        assertEquals(UltraSettings.Center.MAP, UltraSettings.center(context))
         assertTrue(UltraSettings.vehicle(context))
         assertFalse(UltraSettings.sidePanel(context))
 
@@ -68,9 +69,11 @@ class UltraClusterTest {
 
         // Unknown stored names fall back to the defaults.
         context.getSharedPreferences("xcertplay_airplay", 0).edit()
-            .putString("cluster_player_ultra_style", "NEON").putString("cluster_player_ultra_accent", "PINK").commit()
+            .putString("cluster_player_ultra_style", "NEON").putString("cluster_player_ultra_accent", "PINK")
+            .putString("cluster_player_ultra_center", "RADIO").commit()
         assertEquals(UltraSettings.Style.CLASSIC, UltraSettings.style(context))
-        assertEquals(UltraSettings.Accent.ALBUM, UltraSettings.accent(context))
+        assertEquals(UltraSettings.Accent.TEAL, UltraSettings.accent(context))
+        assertEquals(UltraSettings.Center.MAP, UltraSettings.center(context))
     }
 
     @Test fun ultraKeepsTheMapAndDrawsOverItWhileThePlayerReplacesIt() {
@@ -175,7 +178,7 @@ class UltraClusterTest {
             observeSpeed = { listener -> speed = listener; { } }, clock = { now })
         activity.get().setContentView(view); idle()
         assertEquals(10_000L, view.sweepStartedAt)
-        speed!!(120); idle()
+        speed!!(110); idle()
         view.step(now)
         now += UltraGauge.SWEEP_TOTAL_MILLIS + 1
         view.step(now)
@@ -186,15 +189,24 @@ class UltraClusterTest {
         activity.pause().stop().destroy()
     }
 
-    @Test fun everyStyleDrawsWithAndWithoutData() {
+    @Test fun everyStyleAndCentreDraws() {
         val out = File("build/ultra-captures").apply { mkdirs() }
         AirPlayPersistence.saveClusterMapEnabled(context, true)
         UltraSettings.saveView(context, UltraSettings.VIEW_ULTRA)
-        val art = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.rgb(200, 40, 90)) }
-        for (style in UltraSettings.Style.entries) for (vehicleOn in listOf(true, false)) for (withData in listOf(true, false)) {
+        UltraSettings.saveAccent(context, UltraSettings.Accent.TEAL)
+        val art = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888).apply {
+            val c = Canvas(this)
+            c.drawColor(Color.rgb(120, 160, 200))
+            c.drawRect(0f, 40f, 64f, 64f, android.graphics.Paint().apply { color = Color.rgb(190, 160, 110) })
+        }
+        val tyres = BydTyreReading(listOf(280, 280, 310, 310), listOf(30, 30, 31, 31))
+        val cases = UltraSettings.Style.entries.map { it to UltraSettings.Center.MAP } +
+            listOf(UltraSettings.Style.CLASSIC to UltraSettings.Center.TYRES, UltraSettings.Style.CLASSIC to UltraSettings.Center.MUSIC,
+                UltraSettings.Style.SPORT to UltraSettings.Center.TYRES)
+        for ((style, centre) in cases) for (withData in listOf(true, false)) {
             UltraSettings.saveStyle(context, style)
-            UltraSettings.saveVehicle(context, vehicleOn)
-            ClusterMusicState.publish(if (withData) CarPlayNowPlaying(title = "A song with a fairly long title", artist = "Artist",
+            UltraSettings.saveCenter(context, centre)
+            ClusterMusicState.publish(if (withData) CarPlayNowPlaying(title = "Miles On It", artist = "An Artist",
                 elapsedMillis = 60_000, durationMillis = 200_000, playing = true) else CarPlayNowPlaying(), if (withData) art else null)
             idle()
             val activity = Robolectric.buildActivity(Activity::class.java).setup().visible()
@@ -203,29 +215,56 @@ class UltraClusterTest {
             var now = 50_000L
             val view = UltraClusterView(activity.get(),
                 observeVehicle = { listener -> vehicle = listener; { } },
-                observeSpeed = { listener -> speed = listener; { } }, clock = { now })
+                observeSpeed = { listener -> speed = listener; { } }, clock = { now },
+                acquireTyres = { { } }, latestTyres = { if (withData) tyres else null })
             activity.get().setContentView(view); idle()
             if (withData) {
-                speed!!(72)
+                speed!!(60)
                 val at = android.os.SystemClock.elapsedRealtime()
-                vehicle?.invoke(ClusterVehicleReading("D", 15.0, 96, at, at))
+                vehicle?.invoke(ClusterVehicleReading("D", 64.0, 312, at, at))
                 idle()
             }
+            ClusterPlayerSettings.saveFitVisible(context, false); idle()
             view.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY))
             view.layout(0, 0, 1920, 720)
-            // Let the ignition sweep finish and the needles settle before the capture.
+            // Let the ignition sweep finish and the dials settle before the capture.
             now += UltraGauge.SWEEP_TOTAL_MILLIS + 1
             repeat(200) { now += 16; view.step(now) }
-            val bitmap = Bitmap.createBitmap(1920, 720, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.rgb(40, 70, 60)) }
+            val map = Color.rgb(40, 70, 60)
+            val bitmap = Bitmap.createBitmap(1920, 720, Bitmap.Config.ARGB_8888).apply { eraseColor(map) }
             view.draw(Canvas(bitmap))
-            // The middle of the map stays clear; the sides are darkened behind the dials.
-            assertEquals(Color.rgb(40, 70, 60), bitmap.getPixel(960, 360))
-            assertTrue(Color.red(bitmap.getPixel(4, 700)) < 40)
-            java.io.FileOutputStream(File(out, "ultra-${style.name.lowercase()}-${if (vehicleOn) "vehicle" else "clock"}-${if (withData) "data" else "empty"}.png"))
+            // The map shows only through the centre window; everything else is black.
+            assertEquals(Color.BLACK, bitmap.getPixel(4, 700))
+            assertEquals(Color.BLACK, bitmap.getPixel(960, 4))
+            if (centre == UltraSettings.Center.MAP) assertEquals(map, bitmap.getPixel(960, 380))
+            else assertTrue(bitmap.getPixel(960, 380) != map)
+            java.io.FileOutputStream(File(out, "ultra-${style.name.lowercase()}-${centre.name.lowercase()}-${if (withData) "data" else "empty"}.png"))
                 .use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
             activity.pause().stop().destroy()
+            ClusterPlayerSettings.saveFitVisible(context, true)
         }
+    }
+
+    @Test fun tyresAreReadOnlyWhileTheTyreCentreShows() {
+        AirPlayPersistence.saveClusterMapEnabled(context, true)
+        UltraSettings.saveView(context, UltraSettings.VIEW_ULTRA)
+        val activity = Robolectric.buildActivity(Activity::class.java).setup().visible()
+        var acquired = 0; var released = 0
+        val view = UltraClusterView(activity.get(), observeVehicle = { { } }, observeSpeed = { { } },
+            acquireTyres = { acquired++; { released++ } }, latestTyres = { null })
+        activity.get().setContentView(view); idle()
+        assertEquals("the map centre reads no tyres", 0, acquired)
+        UltraSettings.saveCenter(context, UltraSettings.Center.TYRES); idle()
+        assertEquals(1, acquired)
+        UltraSettings.saveStyle(context, UltraSettings.Style.SPORT); idle()
+        assertEquals("other settings keep the same reader", 1, acquired)
+        UltraSettings.saveCenter(context, UltraSettings.Center.MUSIC); idle()
+        assertEquals(1, released)
+        UltraSettings.saveCenter(context, UltraSettings.Center.TYRES); idle()
+        assertEquals(2, acquired)
+        activity.pause().stop().destroy()
+        assertEquals(2, released)
     }
 
     @Test fun ultraHidesTheSeparateSpeedometerAndMusicCard() {

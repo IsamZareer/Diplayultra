@@ -7,13 +7,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class UltraGaugeTest {
-    @Test fun dialRunsClockwiseFromLowerLeftAndClampsTheScale() {
-        assertEquals(150f, UltraGauge.angle(0f), 0f)
-        assertEquals(270f, UltraGauge.angle(.5f), 0f)
-        assertEquals(390f, UltraGauge.angle(1f), 0f)
-        assertEquals(390f, UltraGauge.angle(3f), 0f)
-        assertEquals(150f, UltraGauge.angle(-1f), 0f)
-        assertEquals(.5f, UltraGauge.fraction(120f, UltraGauge.SPEED_MAX_KMH.toFloat()), 0f)
+    @Test fun dialRunsClockwiseFromHalfPastSevenToHalfPastFour() {
+        assertEquals(135f, UltraGauge.angle(0f), 0f)
+        assertEquals("the middle of the scale is straight up", 270f, UltraGauge.angle(.5f), 0f)
+        assertEquals(405f, UltraGauge.angle(1f), 0f)
+        assertEquals(405f, UltraGauge.angle(3f), 0f)
+        assertEquals(135f, UltraGauge.angle(-1f), 0f)
+        assertEquals(.5f, UltraGauge.fraction(110f, UltraGauge.SPEED_MAX_KMH.toFloat()), 0f)
         assertEquals(1f, UltraGauge.fraction(300f, UltraGauge.SPEED_MAX_KMH.toFloat()), 0f)
         assertEquals(0f, UltraGauge.fraction(Float.NaN, 100f), 0f)
         assertEquals(0f, UltraGauge.fraction(50f, 0f), 0f)
@@ -68,7 +68,7 @@ class UltraGaugeTest {
         assertEquals(18, UltraGauge.litSegments(.5f, 36))
         assertEquals(36, UltraGauge.litSegments(2f, 36))
         assertEquals(0, UltraGauge.litSegments(.5f, 0))
-        assertEquals(listOf(0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240), UltraGauge.speedLabels())
+        assertEquals(listOf(0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220), UltraGauge.speedLabels())
     }
 
     @Test fun fixedAccentsIgnoreTheAlbum() {

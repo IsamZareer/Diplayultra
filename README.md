@@ -12,7 +12,7 @@
 
 ## Diplayultra: Ultra-style gauges
 
-This fork adds an **Ultra-style layer** on top of DiPlay: animated speed and battery gauges around the live CarPlay map on the instrument cluster, and a matching panel next to CarPlay on the centre screen, in one gauge style (Classic, Sport, Minimal) and one accent colour (fixed, or taken from the album artwork). It is off by default. Turn it on with **Settings → Advanced → CarPlay map on dashboard → View · Ultra** and **Settings → Advanced → Ultra-style gauges**.
+This fork adds an **Ultra-style layer** on top of DiPlay: a CarPlay Ultra–style instrument cluster with two round speed and battery dials and the live CarPlay map, the tyres or the current song between them, plus a matching panel next to CarPlay on the centre screen. Gauge style (Classic, Sport, Minimal) and accent colour (fixed, or taken from the album artwork) are shared. It is off by default. Turn it on with **Settings → Advanced → CarPlay map on dashboard → View · Ultra** and **Settings → Advanced → Ultra-style gauges**.
 
 It is **not Apple's CarPlay Ultra**, which only runs in cars whose maker works with Apple. DiPlay draws these gauges itself from read-only vehicle readings over ADB, and the car's own warning lights stay in charge. See [Ultra-style gauges](docs/ULTRA_STYLE.md).
 

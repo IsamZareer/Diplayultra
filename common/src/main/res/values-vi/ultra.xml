@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_cluster_ultra">Ultra (thử nghiệm)</string>
-    <string name="settings_cluster_ultra_description">Ultra giữ nguyên bản đồ CarPlay trực tiếp và chỉ đường từng chặng, còn DiPlay tự vẽ đồng hồ tốc độ và pin ở hai bên. Chọn kiểu đồng hồ và màu trong Nâng cao → Đồng hồ kiểu Ultra.</string>
+    <string name="settings_cluster_ultra_description">Hiển thị đồng hồ tròn tốc độ và pin của DiPlay, ở giữa là bản đồ CarPlay trực tiếp, lốp xe hoặc bài hát đang phát. Chọn giao diện và phần giữa trong Nâng cao → Đồng hồ kiểu Ultra.</string>
     <string name="settings_ultra_title">Đồng hồ kiểu Ultra (thử nghiệm)</string>
     <string name="settings_ultra_description">Phiên bản riêng của DiPlay cho cụm đồng hồ kiểu Ultra: đồng hồ chuyển động quanh bản đồ CarPlay trên cụm đồng hồ và một bảng đồng bộ bên cạnh CarPlay. Đây không phải CarPlay Ultra của Apple. Giá trị được đọc qua ADB, hiển thị — khi không có và không bao giờ thay thế đèn cảnh báo của xe.</string>
     <string name="settings_ultra_side_panel">Bảng bên kiểu Ultra</string>
@@ -23,4 +23,12 @@
     <string name="settings_ultra_fit_visible">Đặt đồng hồ vừa giữa các dải gốc</string>
     <string name="settings_ultra_fit_visible_description">Dành cho cụm đồng hồ có dải thông tin xe ở trên và dưới. Dùng chung với trình phát. Áp dụng ngay.</string>
     <string name="settings_ultra_where">Để hiện đồng hồ trên cụm đồng hồ, hãy bật bản đồ trên cụm đồng hồ và chọn Chế độ xem · Ultra.</string>
+    <string name="settings_ultra_center">Ở giữa</string>
+    <string name="settings_ultra_center_map">Bản đồ</string>
+    <string name="settings_ultra_center_tyres">Lốp xe</string>
+    <string name="settings_ultra_center_music">Đang phát</string>
+    <string name="ultra_gear_park">Đỗ</string>
+    <string name="ultra_gear_reverse">Lùi</string>
+    <string name="ultra_gear_neutral">Mo</string>
+    <string name="ultra_gear_drive">Lái</string>
 </resources>

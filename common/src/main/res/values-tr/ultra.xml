@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_cluster_ultra">Ultra (deneysel)</string>
-    <string name="settings_cluster_ultra_description">Ultra canlı CarPlay haritasını ve adım adım yol tarifini korur; DiPlay kendi hız ve batarya göstergelerini kenarlara çizer. Gösterge stilini ve rengini Gelişmiş → Ultra tarzı göstergeler bölümünden seçin.</string>
+    <string name="settings_cluster_ultra_description">DiPlay\'in yuvarlak hız ve batarya göstergelerini, aralarında canlı CarPlay haritası, lastikler veya çalan şarkıyla gösterir. Görünümü ve ortayı Gelişmiş → Ultra tarzı göstergeler bölümünden seçin.</string>
     <string name="settings_ultra_title">Ultra tarzı göstergeler (deneysel)</string>
     <string name="settings_ultra_description">DiPlay\'in kendi Ultra tarzı gösterge paneli yorumu: gösterge panelindeki CarPlay haritasının çevresinde animasyonlu göstergeler ve CarPlay\'in yanında uyumlu bir panel. Bu, Apple\'ın CarPlay Ultra\'sı değildir. Değerler ADB üzerinden okunur, alınamadığında — gösterir ve aracın uyarı ışıklarının yerini asla almaz.</string>
     <string name="settings_ultra_side_panel">Ultra tarzı yan panel</string>
@@ -23,4 +23,12 @@
     <string name="settings_ultra_fit_visible">Göstergeleri orijinal şeritlerin arasına sığdır</string>
     <string name="settings_ultra_fit_visible_description">Üstte ve altta araç bilgisi şeritleri olan gösterge panelleri için. Oynatıcıyla ortaktır. Hemen uygulanır.</string>
     <string name="settings_ultra_where">Göstergeleri gösterge panelinde göstermek için gösterge paneli haritasını açın ve Görünüm · Ultra\'yı seçin.</string>
+    <string name="settings_ultra_center">Orta</string>
+    <string name="settings_ultra_center_map">Harita</string>
+    <string name="settings_ultra_center_tyres">Lastikler</string>
+    <string name="settings_ultra_center_music">Şimdi çalıyor</string>
+    <string name="ultra_gear_park">Park</string>
+    <string name="ultra_gear_reverse">Geri</string>
+    <string name="ultra_gear_neutral">Boş</string>
+    <string name="ultra_gear_drive">Sürüş</string>
 </resources>

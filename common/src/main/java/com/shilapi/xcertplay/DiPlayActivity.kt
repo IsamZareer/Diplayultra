@@ -6585,6 +6585,14 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         ), styles.indexOf(com.shilapi.xcertplay.airplay.UltraSettings.style(this)), reconnects = false) {
             com.shilapi.xcertplay.airplay.UltraSettings.saveStyle(this, styles[it])
         }
+        val centers = com.shilapi.xcertplay.airplay.UltraSettings.Center.entries
+        choice(card, getString(R.string.settings_ultra_center), listOf(
+            getString(R.string.settings_ultra_center_map),
+            getString(R.string.settings_ultra_center_tyres),
+            getString(R.string.settings_ultra_center_music),
+        ), centers.indexOf(com.shilapi.xcertplay.airplay.UltraSettings.center(this)), reconnects = false) {
+            com.shilapi.xcertplay.airplay.UltraSettings.saveCenter(this, centers[it])
+        }
         val accents = com.shilapi.xcertplay.airplay.UltraSettings.Accent.entries
         choice(card, getString(R.string.settings_ultra_accent), listOf(
             getString(R.string.settings_ultra_accent_album),

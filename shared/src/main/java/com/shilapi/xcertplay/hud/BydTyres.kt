@@ -58,15 +58,47 @@ object BydTyreStatus {
     @Volatile private var latestMillis = 0L
     @Volatile private var noService = false
 
+    // The side panel starts and stops the reader; the Ultra cluster gauges hold it with acquire().
+    // It runs while either wants it.
+    private var panelWants = false
+    private var holders = 0
+
     @Synchronized
     fun start(context: Context) {
+        panelWants = true
+        run(context)
+    }
+
+    @Synchronized
+    fun stop() {
+        panelWants = false
+        if (holders == 0) halt()
+    }
+
+    /** Keeps the reader running until the returned function is called (once; later calls do nothing). */
+    @Synchronized
+    fun acquire(context: Context): () -> Unit {
+        holders++
+        run(context)
+        var released = false
+        return {
+            synchronized(this) {
+                if (!released) {
+                    released = true
+                    holders--
+                    if (holders == 0 && !panelWants) halt()
+                }
+            }
+        }
+    }
+
+    private fun run(context: Context) {
         if (task != null || noService) return
         val app = context.applicationContext
         task = executor.scheduleWithFixedDelay({ poll(app) }, 0, READ_MILLIS, TimeUnit.MILLISECONDS)
     }
 
-    @Synchronized
-    fun stop() {
+    private fun halt() {
         task?.cancel(false)
         task = null
         executor.execute(shell::close)
@@ -84,7 +116,7 @@ object BydTyreStatus {
             if (missing) {
                 noService = true
                 Log.i(TAG, "no BYD autoservice; tyres are not read")
-                stop()
+                synchronized(this) { halt() }
             }
             return
         }

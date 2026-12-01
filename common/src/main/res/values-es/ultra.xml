@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_cluster_ultra">Ultra (experimental)</string>
-    <string name="settings_cluster_ultra_description">Ultra mantiene el mapa de CarPlay en vivo y sus indicaciones paso a paso, y DiPlay dibuja sus propios indicadores de velocidad y batería a los lados. Elige el estilo y el color en Avanzado → Indicadores estilo Ultra.</string>
+    <string name="settings_cluster_ultra_description">Muestra los indicadores redondos de velocidad y batería de DiPlay, con el mapa de CarPlay en vivo, los neumáticos o la canción actual en el centro. Elige el aspecto y el centro en Avanzado → Indicadores estilo Ultra.</string>
     <string name="settings_ultra_title">Indicadores estilo Ultra (experimental)</string>
     <string name="settings_ultra_description">La versión propia de DiPlay de un panel estilo Ultra: indicadores animados alrededor del mapa de CarPlay en el panel de instrumentos y un panel a juego junto a CarPlay. No es CarPlay Ultra de Apple. Los valores se leen mediante ADB, muestran — cuando no están disponibles y nunca sustituyen a los testigos de advertencia del coche.</string>
     <string name="settings_ultra_side_panel">Panel lateral estilo Ultra</string>
@@ -23,4 +23,12 @@
     <string name="settings_ultra_fit_visible">Ajustar los indicadores entre las franjas nativas</string>
     <string name="settings_ultra_fit_visible_description">Para paneles con franjas de información del vehículo arriba y abajo. Compartido con el reproductor. Se aplica al instante.</string>
     <string name="settings_ultra_where">Para ver los indicadores en el panel de instrumentos, activa el mapa del panel y elige Vista · Ultra.</string>
+    <string name="settings_ultra_center">Centro</string>
+    <string name="settings_ultra_center_map">Mapa</string>
+    <string name="settings_ultra_center_tyres">Neumáticos</string>
+    <string name="settings_ultra_center_music">Reproduciendo</string>
+    <string name="ultra_gear_park">Estacionar</string>
+    <string name="ultra_gear_reverse">Reversa</string>
+    <string name="ultra_gear_neutral">Neutral</string>
+    <string name="ultra_gear_drive">Conducir</string>
 </resources>
